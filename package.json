@@ -1,0 +1,8 @@
+{
+  "name": "wmebem-cardiac-arrest",
+  "private": true,
+  "description": "Cardiac Arrest & ROSC Tool. The tool itself is static HTML; this file only runs the tests.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
