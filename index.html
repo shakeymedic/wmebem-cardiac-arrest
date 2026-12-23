@@ -389,12 +389,13 @@
                         <h2 class="text-xl font-black text-red-900">MIRACLE² Score</h2>
                         <div class="text-right bg-white px-4 py-2 rounded-lg border-2 border-red-100 shadow-sm">
                              <span id="miracle2_score" class="text-3xl font-black text-red-600 block leading-none">0</span>
-                             <span id="miracle2_outcome" class="text-[10px] font-bold text-slate-500 block uppercase">~3% Risk</span>
+                             <span id="miracle2_outcome" class="text-[10px] font-bold text-slate-500 block uppercase">Low risk group: 5.6%</span>
                         </div>
                     </div>
                     
                     <div id="miracle2_inputs" class="space-y-2 mb-3 text-sm"></div>
-                    <p class="text-[10px] text-red-400 text-center uppercase font-bold mt-4">Manual overrides enabled</p>
+                    <p class="text-xs text-slate-700 mt-4">Risk of poor neurological outcome (CPC 3–5) at 6 months, by published risk group (Pareek et al, Eur Heart J 2020). MIRACLE² is not part of the RCUK 2025 guidelines. RCUK: neuroprognostication is multimodal and not before 72 h after ROSC; do not use this score alone to limit treatment.</p>
+                    <p class="text-[10px] text-red-400 text-center uppercase font-bold mt-2">Manual overrides enabled</p>
                 </div>
 
                 <div class="section-card border-2 border-slate-300 border-t-[8px] border-t-slate-800">
@@ -409,12 +410,12 @@
                     <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-5">
                         <h4 class="text-xs font-black text-blue-900 uppercase mb-3">Post-ROSC Care Bundle Checklist</h4>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="SpO2 94-98%"><span class="text-sm font-bold text-slate-700">SpO2 94-98%</span></label>
-                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="Normocapnia"><span class="text-sm font-bold text-slate-700">Normocapnia</span></label>
-                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="12 Lead ECG"><span class="text-sm font-bold text-slate-700">12 Lead ECG</span></label>
-                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="Avoid Fever"><span class="text-sm font-bold text-slate-700">Avoid fever</span></label>
-                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="MAP > 65"><span class="text-sm font-bold text-slate-700">MAP > 65</span></label>
-                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="Glucose Control"><span class="text-sm font-bold text-slate-700">Glucose Control</span></label>
+                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="SpO2 94–98%"><span class="text-sm font-bold text-slate-700">SpO2 94–98%</span></label>
+                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="Normocapnia (PaCO2 4.7–6.0 kPa)"><span class="text-sm font-bold text-slate-700">Normocapnia (PaCO2 4.7–6.0 kPa)</span></label>
+                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="12-lead ECG"><span class="text-sm font-bold text-slate-700">12-lead ECG</span></label>
+                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="Prevent fever (≤ 37.5 °C) for at least 72 h"><span class="text-sm font-bold text-slate-700">Prevent fever (≤ 37.5 °C) for at least 72 h</span></label>
+                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="SBP > 100 mmHg / MAP > 60–65 mmHg"><span class="text-sm font-bold text-slate-700">SBP &gt; 100 mmHg / MAP &gt; 60–65 mmHg</span></label>
+                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="Glucose control"><span class="text-sm font-bold text-slate-700">Glucose control</span></label>
                         </div>
                         <button id="addBundleBtn" class="w-full py-2 bg-blue-600 text-white text-xs font-bold rounded shadow hover:bg-blue-700 transition uppercase tracking-wide">ADD CHECKED ITEMS TO PLAN</button>
                     </div>
@@ -494,8 +495,9 @@
             };
 
             const RHYTHMS = ['VF', 'pVT', 'PEA', 'Asystole'];
-            const REVERSIBLES = ['Hypoxia', 'Hypovolaemia', 'Hypo/HyperK+', 'Hypothermia', 'Thrombosis', 'Tamponade', 'Toxins', 'Tension PTX'];
-            const MIRACLE2_OUTCOMES = { 0: '~3%', 1: '~6%', 2: '~15%', 3: '~30%', 4: '~50%', 5: '~70%', 6: '~85%', 7: '~95%', 8: '~98%', 9: '~99%', 10: '>99%' };
+            const REVERSIBLES = ['Hypoxia', 'Hypovolaemia', 'Hypo/hyperkalaemia & metabolic', 'Hypo/hyperthermia', 'Thrombosis (coronary/pulmonary)', 'Tamponade', 'Toxins', 'Tension pneumothorax'];
+            // Pareek et al, Eur Heart J 2020;41:4508-17 (PMID 32731260): published risk groups for poor neurological outcome (CPC 3-5) at 6 months.
+            function miracle2Outcome(score) { if (score <= 2) return 'Low risk group: 5.6%'; if (score <= 4) return 'Intermediate risk group: 55.4%'; return 'High risk group: 92.3%'; }
             
             const getEl = (id) => document.getElementById(id);
             const getTime = () => {
@@ -593,7 +595,7 @@
                 // Plan
                 n += `<strong>Plan & Outcome</strong><br>`;
                 const m2 = patientData.miracle2;
-                n += `MIRACLE² Score: ${m2.score} (${MIRACLE2_OUTCOMES[m2.score]||'?'})<br>`;
+                n += `MIRACLE² Score: ${m2.score} (${miracle2Outcome(m2.score)} risk of poor neurological outcome at 6 months; not part of RCUK 2025)<br>`;
                 n += `Further Resus: <strong>${patientData.plan.furtherResus.toUpperCase()}</strong><br>`;
                 n += `ECG/Img: ${patientData.plan.ecg||''}<br>`;
                 n += `Management: ${patientData.plan.management||''}`;
@@ -620,7 +622,7 @@
                 const m = patientData.miracle2;
                 m.score = m.missed + m.nonShockable + m.pupilReactivity + m.age + m.changingRhythms + m.phLow + (m.adrenaline * 2);
                 getEl('miracle2_score').textContent = m.score;
-                getEl('miracle2_outcome').textContent = MIRACLE2_OUTCOMES[m.score] || '?';
+                getEl('miracle2_outcome').textContent = miracle2Outcome(m.score);
                 updateNotes();
             }
 
@@ -657,7 +659,8 @@
                 });
                 m2Con.innerHTML += `<div class="flex justify-between items-center pt-1 border-t border-red-200 mt-2"><span class="text-xs font-bold text-slate-700">Age Points (0, 1, 3)</span><span id="m2_age_disp" class="text-xs font-black text-slate-500 bg-slate-100 px-2 py-1 rounded border border-slate-300">0</span></div>`;
                 
-                m2Items.forEach(i => document.querySelector(`input[name="m2_${i.id}"][value="0"]`).checked = true);
+                m2Items.forEach(i => document.querySelector(`input[name="m2_${i.id}"][value="${patientData.miracle2[i.id] ? 1 : 0}"]`).checked = true);
+                calcMiracle2();
 
                 // GCS
                 const popSel = (id, max) => {
