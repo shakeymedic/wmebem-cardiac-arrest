@@ -110,6 +110,20 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style id="a11y-fixes">
+/* Accessibility: text contrast of at least 4.5:1 (WCAG 2.2 AA 1.4.3) */
+html .text-slate-400,html .text-slate-500,html .text-gray-400,html .text-gray-500{color:#475569}
+html [class*="bg-slate-7"] .text-slate-400,html [class*="bg-slate-8"] .text-slate-400,html [class*="bg-slate-9"] .text-slate-400,html [class*="bg-slate-7"] .text-slate-500,html [class*="bg-slate-8"] .text-slate-500,html [class*="bg-slate-9"] .text-slate-500,html [class*="bg-gray-7"] .text-gray-400,html [class*="bg-gray-8"] .text-gray-400,html [class*="bg-gray-9"] .text-gray-400,html [class*="bg-gray-8"] .text-gray-500,html [class*="bg-gray-9"] .text-gray-500{color:#cbd5e1}
+html .text-green-600{color:#15803d}
+html .peer:checked~.peer-checked\:bg-green-500,html .peer:checked~.peer-checked\:bg-green-600{background-color:#15803d}
+html .peer:checked~.peer-checked\:bg-red-500{background-color:#dc2626}
+html .peer:checked~.peer-checked\:bg-orange-500{background-color:#c2410c}
+html .peer:checked~.peer-checked\:bg-sky-600{background-color:#0369a1}
+html .peer:checked~.peer-checked\:bg-slate-500{background-color:#475569}
+html .peer:checked~.peer-checked\:bg-yellow-500,html .peer:checked~.peer-checked\:bg-amber-500{color:#0f172a}
+html .text-red-400{color:#b91c1c}
+html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15803d}
+</style>
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased pb-10">
 
@@ -299,8 +313,8 @@
                         <label class="cursor-pointer flex-1 text-center"><input type="radio" name="breath_sounds" value="Silent/Reduced" class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">Silent</div></label>
                     </div>
                     <div class="grid grid-cols-3 gap-4">
-                        <div><label>RR</label><input type="number" id="breathing_rr" class="text-center text-lg font-mono font-bold"></div>
-                        <div><label>Sats (%)</label><input type="number" id="breathing_sats" class="text-center text-lg font-mono font-bold"></div>
+                        <div><label>RR</label><input type="number" id="breathing_rr" aria-label="Respiratory rate" class="text-center text-lg font-mono font-bold"></div>
+                        <div><label>Sats (%)</label><input type="number" id="breathing_sats" aria-label="Oxygen saturation (%)" class="text-center text-lg font-mono font-bold"></div>
                         <div><label>EtCO2</label><input type="number" id="breathing_etco2" class="text-center text-lg font-mono font-bold" placeholder="kPa"></div>
                     </div>
                 </div>
@@ -308,10 +322,10 @@
                 <div class="section-card border-l-[8px] border-l-red-600">
                     <div class="section-title text-red-700">C - Circulation</div>
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-3">
-                        <div><label>HR</label><input type="number" id="circ_hr" class="text-center text-lg font-mono font-bold focus:ring-red-500"></div>
+                        <div><label>HR</label><input type="number" id="circ_hr" aria-label="Heart rate" class="text-center text-lg font-mono font-bold focus:ring-red-500"></div>
                         <div><label>BP</label><input type="text" id="circ_bp" class="text-center text-lg font-mono font-bold focus:ring-red-500" placeholder="120/80"></div>
-                        <div><label>MAP</label><input type="number" id="circ_map" class="text-center text-lg font-mono font-bold focus:ring-red-500"></div>
-                        <div><label>Temp</label><input type="number" id="circ_temp" class="text-center text-lg font-mono font-bold focus:ring-red-500"></div>
+                        <div><label>MAP</label><input type="number" id="circ_map" aria-label="Mean arterial pressure" class="text-center text-lg font-mono font-bold focus:ring-red-500"></div>
+                        <div><label>Temp</label><input type="number" id="circ_temp" aria-label="Temperature" class="text-center text-lg font-mono font-bold focus:ring-red-500"></div>
                     </div>
                     <textarea id="circ_notes" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" placeholder="Peripheries, support requirements..."></textarea>
                 </div>
@@ -319,9 +333,9 @@
                 <div class="section-card border-l-[8px] border-l-yellow-400">
                     <div class="section-title text-yellow-700">D - Disability</div>
                     <div class="grid grid-cols-3 gap-3 mb-4">
-                         <div><label>Eyes</label><select id="disability_gcsE" class="text-sm font-bold"></select></div>
-                         <div><label>Verbal</label><select id="disability_gcsV" class="text-sm font-bold"></select></div>
-                         <div><label>Motor</label><select id="disability_gcsM" class="text-sm font-bold"></select></div>
+                         <div><label>Eyes</label><select id="disability_gcsE" aria-label="GCS eyes" class="text-sm font-bold"></select></div>
+                         <div><label>Verbal</label><select id="disability_gcsV" aria-label="GCS verbal" class="text-sm font-bold"></select></div>
+                         <div><label>Motor</label><select id="disability_gcsM" aria-label="GCS motor" class="text-sm font-bold"></select></div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-3">
                         <div>
@@ -339,7 +353,7 @@
                                 <label class="cursor-pointer flex-1 text-center"><input type="radio" name="pupilReactivity" value="None" checked class="sr-only toggle-radio-red peer"><div class="px-2 py-1.5 rounded text-xs font-bold transition text-red-700">Fixed/None</div></label>
                             </div>
                             <div class="relative">
-                                <input type="number" id="disability_glucose" class="font-bold">
+                                <input type="number" id="disability_glucose" aria-label="Blood glucose (mmol/L)" class="font-bold">
                                 <span class="absolute right-3 top-2.5 text-xs font-bold text-slate-500">mmol/L</span>
                             </div>
                         </div>
@@ -372,15 +386,15 @@
                     
                     <div class="grid grid-cols-2 gap-4 mb-3">
                         <div><label>FiO2</label><input type="text" id="gas_fio2" class="font-bold" placeholder="% or Flow"></div>
-                        <div class="border-l-4 border-red-500 pl-2"><label class="text-red-600">pH</label><input type="number" step="0.01" id="gas_ph" class="text-lg font-black focus:ring-red-500"></div>
+                        <div class="border-l-4 border-red-500 pl-2"><label class="text-red-600">pH</label><input type="number" step="0.01" id="gas_ph" aria-label="Blood gas pH" class="text-lg font-black focus:ring-red-500"></div>
                     </div>
                     <div class="grid grid-cols-3 sm:grid-cols-6 gap-3">
-                        <div><label>pCO2</label><input type="number" step="0.1" id="gas_pco2" class="text-center font-mono font-bold"></div>
-                        <div><label>pO2</label><input type="number" step="0.1" id="gas_po2" class="text-center font-mono font-bold"></div>
-                        <div><label>HCO3</label><input type="number" step="0.1" id="gas_hco3" class="text-center font-mono font-bold"></div>
-                        <div><label>BE</label><input type="number" step="0.1" id="gas_be" class="text-center font-mono font-bold"></div>
-                        <div><label class="text-purple-700">Lac</label><input type="number" step="0.1" id="gas_lactate" class="text-center font-mono font-black text-purple-700 border-2 border-purple-300"></div>
-                        <div><label>K+</label><input type="number" step="0.1" id="gas_k" class="text-center font-mono font-bold"></div>
+                        <div><label>pCO2</label><input type="number" step="0.1" id="gas_pco2" aria-label="Blood gas pCO2" class="text-center font-mono font-bold"></div>
+                        <div><label>pO2</label><input type="number" step="0.1" id="gas_po2" aria-label="Blood gas pO2" class="text-center font-mono font-bold"></div>
+                        <div><label>HCO3</label><input type="number" step="0.1" id="gas_hco3" aria-label="Blood gas bicarbonate" class="text-center font-mono font-bold"></div>
+                        <div><label>BE</label><input type="number" step="0.1" id="gas_be" aria-label="Blood gas base excess" class="text-center font-mono font-bold"></div>
+                        <div><label class="text-purple-700">Lac</label><input type="number" step="0.1" id="gas_lactate" aria-label="Blood gas lactate" class="text-center font-mono font-black text-purple-700 border-2 border-purple-300"></div>
+                        <div><label>K+</label><input type="number" step="0.1" id="gas_k" aria-label="Blood gas potassium" class="text-center font-mono font-bold"></div>
                     </div>
                 </div>
 
