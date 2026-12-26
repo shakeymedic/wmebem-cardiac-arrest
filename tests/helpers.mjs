@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
-let playwright;
+export let playwright;
 try { playwright = require('playwright'); }
 catch { playwright = require(path.join(execSync('npm root -g').toString().trim(), 'playwright')); }
 
@@ -41,3 +41,13 @@ export async function set(page, selector, value) {
 }
 
 export const text = (page, selector) => page.$eval(selector, (el) => el.textContent.replace(/\s+/g, " ").trim());
+
+// Answer all seven MIRACLE2 items so that a score is shown: unwitnessed and fixed pupils score 1
+// each, everything else scores 0, so the total is 2.
+export async function answerAll(page) {
+    await set(page, 'input[name="witness_status"][value="Unwitnessed"]', true);
+    await set(page, 'input[name="pupilReactivity"][value="None"]', true);
+    await set(page, '#age', 50);
+    await set(page, '#gas_ph', '7.30');
+    for (const key of ['nonShockable', 'changingRhythms', 'adrenaline']) await set(page, `input[name="m2_${key}"][value="0"]`, true);
+}

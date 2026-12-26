@@ -82,6 +82,17 @@
         .toggle-radio-red:checked + div { background-color: #dc2626; color: white; border-color: #dc2626; }
         .toggle-radio-green:checked + div { background-color: #16a34a; color: white; border-color: #16a34a; }
         
+        /* Keyboard focus: the real radio or checkbox is visually hidden, so outline the box beside it */
+        .sr-only:focus-visible + * { outline: 3px solid #0f172a; outline-offset: 2px; }
+
+        /* Drug counts keep room for their digits on a narrow phone */
+        input[type="number"].drug-count { flex: 0 0 4rem; }
+
+        input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Entries that cannot be used in the note or the score */
+        html input[aria-invalid="true"] { border: 2px solid #dc2626; background-color: #fef2f2; }
+
         /* Utility */
         label {
             display: block;
@@ -178,22 +189,23 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label>Witnessed Status</label>
-                            <div class="flex rounded-md shadow-sm bg-slate-100 p-1 border border-slate-300">
-                                <label class="cursor-pointer flex-1 text-center"><input type="radio" name="witness_status" value="Unwitnessed" checked class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">No</div></label>
+                            <div role="radiogroup" aria-label="Witnessed status" class="flex rounded-md shadow-sm bg-slate-100 p-1 border border-slate-300">
+                                <label class="cursor-pointer flex-1 text-center"><input type="radio" name="witness_status" value="Unwitnessed" class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">No</div></label>
                                 <label class="cursor-pointer flex-1 text-center"><input type="radio" name="witness_status" value="Bystander" class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">Bystander</div></label>
                                 <label class="cursor-pointer flex-1 text-center"><input type="radio" name="witness_status" value="Paramedic" class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">Paramedic</div></label>
                             </div>
                         </div>
-                        <div class="flex items-end">
-                            <label class="flex items-center justify-center w-full p-2 bg-white border border-slate-400 rounded-md cursor-pointer hover:bg-blue-50 transition h-[42px]">
-                                <input type="checkbox" id="bystander_cpr" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500 border-slate-400">
-                                <span class="ml-2 text-sm font-bold text-slate-700">Bystander CPR?</span>
-                            </label>
+                        <div>
+                            <label>Bystander CPR</label>
+                            <div role="radiogroup" aria-label="Bystander CPR" class="flex rounded-md shadow-sm bg-slate-100 p-1 border border-slate-300">
+                                <label class="cursor-pointer flex-1 text-center"><input type="radio" name="bystander_cpr" value="No" class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">No</div></label>
+                                <label class="cursor-pointer flex-1 text-center"><input type="radio" name="bystander_cpr" value="YES" class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">Yes</div></label>
+                            </div>
                         </div>
                     </div>
                     
                     <div class="space-y-3">
-                        <div><label>History / PC</label><textarea id="prearrest_history" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" placeholder="Events leading to arrest..."></textarea></div>
+                        <div><label for="prearrest_history">History / PC</label><textarea id="prearrest_history" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" placeholder="Events leading to arrest..."></textarea></div>
                     </div>
                 </div>
 
@@ -202,33 +214,33 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     
                     <div class="grid grid-cols-2 gap-4 mb-4">
                         <div>
-                            <label>ALS Cycles Completed</label>
-                            <input type="number" id="ph_cycles" class="text-center font-bold text-lg" placeholder="0">
+                            <label for="ph_cycles">ALS Cycles Completed</label>
+                            <input type="number" id="ph_cycles" class="text-center font-bold text-lg" placeholder="--">
                         </div>
                         <div>
-                            <label>Shocks Delivered</label>
-                            <input type="number" id="ph_shocks" class="text-center font-bold text-lg" placeholder="0">
+                            <label for="ph_shocks">Shocks Delivered</label>
+                            <input type="number" id="ph_shocks" class="text-center font-bold text-lg" placeholder="--">
                         </div>
                     </div>
 
                     <div class="mb-4">
                         <label>Drugs Administered</label>
-                        <div class="grid grid-cols-2 gap-4 mb-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-2">
                             <div class="flex items-center border border-slate-300 rounded-md p-2 bg-slate-50">
                                 <span class="flex-1 font-bold text-xs sm:text-sm text-slate-700">Adrenaline (1mg)</span>
-                                <input type="number" id="ph_adrenaline" class="w-12 sm:w-16 text-center font-bold border-slate-400 rounded" placeholder="#">
+                                <input type="number" id="ph_adrenaline" aria-label="Adrenaline (1mg), number of doses" class="drug-count text-center font-bold border-slate-400 rounded" placeholder="#">
                             </div>
                             <div class="flex items-center border border-slate-300 rounded-md p-2 bg-slate-50">
-                                <span class="flex-1 font-bold text-xs sm:text-sm text-slate-700">Amiodarone</span>
-                                <input type="number" id="ph_amiodarone" class="w-12 sm:w-16 text-center font-bold border-slate-400 rounded" placeholder="#">
+                                <span class="flex-1 font-bold text-xs sm:text-sm text-slate-700">Amiodarone (number of doses, not mg)</span>
+                                <input type="number" id="ph_amiodarone" aria-label="Amiodarone, number of doses (not mg)" class="drug-count text-center font-bold border-slate-400 rounded" placeholder="#">
                             </div>
                         </div>
-                        <input type="text" id="ph_other_drugs" class="font-medium" placeholder="Other drugs (e.g. Calcium, Atropine)...">
+                        <input type="text" id="ph_other_drugs" aria-label="Other drugs given before arrival" class="font-medium" placeholder="Other drugs (e.g. Calcium, Atropine)...">
                     </div>
 
                     <div>
                         <label>Pre-Hospital Rhythms (Observed)</label>
-                        <div id="phRhythms" class="flex flex-wrap gap-2">
+                        <div id="phRhythms" role="group" aria-label="Pre-hospital rhythms observed" class="flex flex-wrap gap-2">
                             </div>
                     </div>
                 </div>
@@ -251,6 +263,8 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                         </label>
                     </div>
 
+                    <p class="text-xs text-slate-700 mb-5">ROSC before arrival: tick ROSC Achieved only. Still in arrest: tick Arrest on Arrival only.</p>
+
                     <div id="rearrestContainer" class="hidden mb-5">
                         <label class="cursor-pointer block">
                             <input type="checkbox" id="rearrested" class="sr-only peer">
@@ -263,27 +277,28 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     <div id="timeline_details" class="hidden bg-blue-50 p-4 rounded-lg border border-blue-200 mb-4">
                         <h3 class="font-black text-blue-900 mb-3 text-sm uppercase">Arrest Timeline</h3>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-                            <div><label class="text-blue-800">Collapse</label><input type="time" id="time_collapse" class="border-blue-300 font-bold"></div>
-                            <div><label class="text-blue-800">1st CPR</label><input type="time" id="time_cpr" class="border-blue-300 font-bold"></div>
-                            <div><label class="text-blue-800">Defib</label><input type="time" id="time_defib" class="border-blue-300 font-bold"></div>
-                            <div><label class="text-blue-800">ROSC</label><input type="time" id="time_rosc" class="border-blue-300 font-bold"></div>
+                            <div><label for="time_collapse" class="text-blue-800">Collapse</label><input type="time" id="time_collapse" class="border-blue-300 font-bold"></div>
+                            <div><label for="time_cpr" class="text-blue-800">1st CPR</label><input type="time" id="time_cpr" class="border-blue-300 font-bold"></div>
+                            <div><label for="time_defib" class="text-blue-800">Defib</label><input type="time" id="time_defib" class="border-blue-300 font-bold"></div>
+                            <div><label for="time_rosc" class="text-blue-800">ROSC</label><input type="time" id="time_rosc" disabled class="border-blue-300 font-bold"></div>
                         </div>
                          <div class="mb-4">
-                            <label class="text-blue-800">Total Downtime</label>
+                            <label for="downtime" class="text-blue-800">Total Downtime</label>
                             <div class="relative flex items-center">
                                 <input type="number" id="downtime" class="border-blue-300 font-black text-slate-900" readonly>
                                 <span class="absolute right-3 text-xs font-bold text-slate-500">mins</span>
                             </div>
+                            <p id="downtime_next_day" class="hidden text-xs font-bold text-blue-800 mt-2">ROSC time is earlier than collapse, so it is taken as the next day.</p>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="text-blue-800">Initial Rhythm(s)</label>
-                                <div id="initialRhythm" class="flex flex-wrap gap-2"></div>
+                                <div id="initialRhythm" role="group" aria-label="Initial rhythms" class="flex flex-wrap gap-2"></div>
                             </div>
                             <div>
-                                <label class="text-blue-800">Shocks (ED/Total)</label>
+                                <label for="shocks" class="text-blue-800">Shocks (ED only)</label>
                                 <input type="number" id="shocks" class="border-blue-300 font-bold mb-2">
-                                <label class="text-blue-800">Arrest Drugs (ED)</label>
+                                <label for="prehospital_drugs" class="text-blue-800">Arrest Drugs (ED)</label>
                                 <textarea id="prehospital_drugs" class="border-blue-300 font-medium" rows="1"></textarea>
                             </div>
                         </div>
@@ -296,18 +311,18 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
 
                 <div class="section-card border-l-[8px] border-l-blue-600">
                     <div class="section-title text-blue-800">A - Airway</div>
-                    <div class="flex rounded-md shadow-sm bg-slate-100 p-1 mb-3 border border-slate-300">
-                        <label class="cursor-pointer flex-1 text-center"><input type="radio" name="airway_type" value="Patent" checked class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">Patent</div></label>
+                    <div role="radiogroup" aria-label="Airway" class="flex rounded-md shadow-sm bg-slate-100 p-1 mb-3 border border-slate-300">
+                        <label class="cursor-pointer flex-1 text-center"><input type="radio" name="airway_type" value="Patent" class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">Patent</div></label>
                         <label class="cursor-pointer flex-1 text-center"><input type="radio" name="airway_type" value="iGel/LMA" class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">iGel</div></label>
                         <label class="cursor-pointer flex-1 text-center"><input type="radio" name="airway_type" value="ETT" class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">ETT</div></label>
                     </div>
-                    <textarea id="airway_notes" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" placeholder="Size, depth, cuff pressure..."></textarea>
+                    <textarea id="airway_notes" aria-label="Airway notes" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" placeholder="Size, depth, cuff pressure..."></textarea>
                 </div>
 
                 <div class="section-card border-l-[8px] border-l-sky-400">
                     <div class="section-title text-sky-700">B - Breathing</div>
-                    <div class="flex rounded-md shadow-sm bg-slate-100 p-1 mb-4 border border-slate-300">
-                        <label class="cursor-pointer flex-1 text-center"><input type="radio" name="breath_sounds" value="Clear Bilat" checked class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">Clear</div></label>
+                    <div role="radiogroup" aria-label="Breath sounds" class="flex rounded-md shadow-sm bg-slate-100 p-1 mb-4 border border-slate-300">
+                        <label class="cursor-pointer flex-1 text-center"><input type="radio" name="breath_sounds" value="Clear Bilat" class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">Clear</div></label>
                         <label class="cursor-pointer flex-1 text-center"><input type="radio" name="breath_sounds" value="Wheeze" class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">Wheeze</div></label>
                         <label class="cursor-pointer flex-1 text-center"><input type="radio" name="breath_sounds" value="Creps" class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">Creps</div></label>
                         <label class="cursor-pointer flex-1 text-center"><input type="radio" name="breath_sounds" value="Silent/Reduced" class="sr-only toggle-radio peer"><div class="px-2 py-2 rounded text-xs font-bold transition">Silent</div></label>
@@ -315,7 +330,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     <div class="grid grid-cols-3 gap-4">
                         <div><label>RR</label><input type="number" id="breathing_rr" aria-label="Respiratory rate" class="text-center text-lg font-mono font-bold"></div>
                         <div><label>Sats (%)</label><input type="number" id="breathing_sats" aria-label="Oxygen saturation (%)" class="text-center text-lg font-mono font-bold"></div>
-                        <div><label>EtCO2</label><input type="number" id="breathing_etco2" class="text-center text-lg font-mono font-bold" placeholder="kPa"></div>
+                        <div><label for="breathing_etco2">EtCO2</label><input type="number" id="breathing_etco2" class="text-center text-lg font-mono font-bold" placeholder="kPa"></div>
                     </div>
                 </div>
 
@@ -323,11 +338,11 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     <div class="section-title text-red-700">C - Circulation</div>
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-3">
                         <div><label>HR</label><input type="number" id="circ_hr" aria-label="Heart rate" class="text-center text-lg font-mono font-bold focus:ring-red-500"></div>
-                        <div><label>BP</label><input type="text" id="circ_bp" class="text-center text-lg font-mono font-bold focus:ring-red-500" placeholder="120/80"></div>
+                        <div><label for="circ_bp">BP</label><input type="text" id="circ_bp" class="text-center text-lg font-mono font-bold focus:ring-red-500" placeholder="120/80"></div>
                         <div><label>MAP</label><input type="number" id="circ_map" aria-label="Mean arterial pressure" class="text-center text-lg font-mono font-bold focus:ring-red-500"></div>
                         <div><label>Temp</label><input type="number" id="circ_temp" aria-label="Temperature" class="text-center text-lg font-mono font-bold focus:ring-red-500"></div>
                     </div>
-                    <textarea id="circ_notes" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" placeholder="Peripheries, support requirements..."></textarea>
+                    <textarea id="circ_notes" aria-label="Circulation notes" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" placeholder="Peripheries, support requirements..."></textarea>
                 </div>
 
                 <div class="section-card border-l-[8px] border-l-yellow-400">
@@ -340,17 +355,17 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-3">
                         <div>
                             <label>Pupils</label>
-                            <div class="flex rounded-md shadow-sm bg-slate-100 p-1 mb-2 border border-slate-300">
-                                <label class="cursor-pointer flex-1 text-center"><input type="radio" name="pupils_equal" value="Equal" checked class="sr-only toggle-radio peer"><div class="px-2 py-1.5 rounded text-xs font-bold transition">Equal</div></label>
+                            <div role="radiogroup" aria-label="Pupil size equality" class="flex rounded-md shadow-sm bg-slate-100 p-1 mb-2 border border-slate-300">
+                                <label class="cursor-pointer flex-1 text-center"><input type="radio" name="pupils_equal" value="Equal" class="sr-only toggle-radio peer"><div class="px-2 py-1.5 rounded text-xs font-bold transition">Equal</div></label>
                                 <label class="cursor-pointer flex-1 text-center"><input type="radio" name="pupils_equal" value="Unequal" class="sr-only toggle-radio peer"><div class="px-2 py-1.5 rounded text-xs font-bold transition">Unequal</div></label>
                             </div>
-                            <input type="text" id="disability_pupils_size" class="font-bold" placeholder="Size (e.g. 3mm)">
+                            <input type="text" id="disability_pupils_size" aria-label="Pupil size" class="font-bold" placeholder="Size (e.g. 3mm)">
                         </div>
                         <div>
                             <label>Reactivity</label>
-                            <div class="flex rounded-md shadow-sm bg-slate-100 p-1 mb-2 border border-slate-300">
+                            <div role="radiogroup" aria-label="Pupil reactivity" class="flex rounded-md shadow-sm bg-slate-100 p-1 mb-2 border border-slate-300">
                                 <label class="cursor-pointer flex-1 text-center"><input type="radio" name="pupilReactivity" value="Yes" class="sr-only toggle-radio peer"><div class="px-2 py-1.5 rounded text-xs font-bold transition">Reactive</div></label>
-                                <label class="cursor-pointer flex-1 text-center"><input type="radio" name="pupilReactivity" value="None" checked class="sr-only toggle-radio-red peer"><div class="px-2 py-1.5 rounded text-xs font-bold transition text-red-700">Fixed/None</div></label>
+                                <label class="cursor-pointer flex-1 text-center"><input type="radio" name="pupilReactivity" value="None" class="sr-only toggle-radio-red peer"><div class="px-2 py-1.5 rounded text-xs font-bold transition text-red-700">Fixed/None</div></label>
                             </div>
                             <div class="relative">
                                 <input type="number" id="disability_glucose" aria-label="Blood glucose (mmol/L)" class="font-bold">
@@ -363,29 +378,29 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 <div class="section-card border-l-[8px] border-l-green-600">
                     <div class="section-title text-green-700">E - Exposure</div>
                     <div class="mb-3 w-1/3">
-                        <label>Temperature (°C)</label>
+                        <label for="exposure_temp">Temperature (°C)</label>
                         <input type="number" id="exposure_temp" class="font-bold" placeholder="--.-">
                     </div>
-                    <textarea id="exposure_notes" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" placeholder="Trauma check, lines, rashes..."></textarea>
+                    <textarea id="exposure_notes" aria-label="Exposure notes" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" placeholder="Trauma check, lines, rashes..."></textarea>
                 </div>
 
                 <div class="section-card border-l-[8px] border-l-slate-400">
                     <div class="section-title text-slate-700">Suspected Cause(s)</div>
-                    <div id="reversibles" class="flex flex-wrap gap-2 mb-3"></div>
-                    <textarea id="reversibles_notes" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" placeholder="Details..."></textarea>
+                    <div id="reversibles" role="group" aria-label="Suspected causes" class="flex flex-wrap gap-2 mb-3"></div>
+                    <textarea id="reversibles_notes" aria-label="Suspected cause details" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" placeholder="Details..."></textarea>
                 </div>
 
                 <div class="section-card border-l-[8px] border-l-purple-600">
                     <div class="section-title text-purple-800">
                         Blood Gas
-                        <div class="flex rounded-md shadow-sm bg-slate-100 p-1 border border-slate-300 ml-4">
+                        <div role="radiogroup" aria-label="Blood gas type" class="flex rounded-md shadow-sm bg-slate-100 p-1 border border-slate-300 ml-4">
                             <label class="cursor-pointer flex-1"><input type="radio" name="gas_type" value="VBG" checked class="sr-only toggle-radio peer"><div class="px-4 py-1.5 rounded text-xs font-bold transition">VBG</div></label>
                             <label class="cursor-pointer flex-1"><input type="radio" name="gas_type" value="ABG" class="sr-only toggle-radio peer"><div class="px-4 py-1.5 rounded text-xs font-bold transition">ABG</div></label>
                         </div>
                     </div>
                     
                     <div class="grid grid-cols-2 gap-4 mb-3">
-                        <div><label>FiO2</label><input type="text" id="gas_fio2" class="font-bold" placeholder="% or Flow"></div>
+                        <div><label for="gas_fio2">FiO2 / O2 flow</label><input type="text" id="gas_fio2" class="font-bold" placeholder="% or Flow"></div>
                         <div class="border-l-4 border-red-500 pl-2"><label class="text-red-600">pH</label><input type="number" step="0.01" id="gas_ph" aria-label="Blood gas pH" class="text-lg font-black focus:ring-red-500"></div>
                     </div>
                     <div class="grid grid-cols-3 sm:grid-cols-6 gap-3">
@@ -402,8 +417,8 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     <div class="flex justify-between items-center mb-4">
                         <h2 class="text-xl font-black text-red-900">MIRACLE² Score</h2>
                         <div class="text-right bg-white px-4 py-2 rounded-lg border-2 border-red-100 shadow-sm">
-                             <span id="miracle2_score" class="text-3xl font-black text-red-600 block leading-none">0</span>
-                             <span id="miracle2_outcome" class="text-[10px] font-bold text-slate-500 block uppercase">Low risk group: 5.6%</span>
+                             <span id="miracle2_score" class="text-3xl font-black text-red-600 block leading-none">--</span>
+                             <span id="miracle2_outcome" class="text-[10px] font-bold text-slate-500 block uppercase">Incomplete</span>
                         </div>
                     </div>
                     
@@ -435,14 +450,14 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     </div>
                     
                     <div class="space-y-4">
-                        <div><label>ECG / Imaging Findings</label><textarea id="plan_ecg" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" rows="1" placeholder="Findings..."></textarea></div>
-                        <div><label>Immediate Management</label><textarea id="plan_management" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" rows="3" placeholder="Referrals, Drugs, Transfers..."></textarea></div>
+                        <div><label for="plan_ecg">ECG / Imaging Findings</label><textarea id="plan_ecg" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" rows="1" placeholder="Findings..."></textarea></div>
+                        <div><label for="plan_management">Immediate Management</label><textarea id="plan_management" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium" rows="3" placeholder="Referrals, Drugs, Transfers..."></textarea></div>
                     </div>
 
                     <div class="mt-6 pt-4 border-t-2 border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                          <span class="text-sm font-black text-slate-800 uppercase">For Further Resuscitation?</span>
-                         <div class="flex rounded-md shadow-sm bg-slate-100 p-1 border border-slate-300">
-                            <label class="cursor-pointer"><input type="radio" name="further_resus" value="Yes" checked class="sr-only toggle-radio-green peer"><div class="px-6 py-2 rounded text-xs font-bold transition border border-transparent">YES</div></label>
+                         <div role="radiogroup" aria-label="For further resuscitation?" class="flex rounded-md shadow-sm bg-slate-100 p-1 border border-slate-300">
+                            <label class="cursor-pointer"><input type="radio" name="further_resus" value="Yes" class="sr-only toggle-radio-green peer"><div class="px-6 py-2 rounded text-xs font-bold transition border border-transparent">YES</div></label>
                             <label class="cursor-pointer"><input type="radio" name="further_resus" value="No" class="sr-only toggle-radio-red peer"><div class="px-6 py-2 rounded text-xs font-bold transition border border-transparent">NO</div></label>
                         </div>
                     </div>
@@ -469,7 +484,11 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                                 Copy Rich Text
                             </button>
                         </div>
-                        <div id="summaryNoteOutput" contenteditable="true" class="rich-output focus:ring-2 ring-blue-500 ring-offset-2"></div>
+                        <div id="noteEditedNotice" role="status" class="hidden mb-3 p-3 bg-red-50 border border-red-200 rounded-lg text-xs font-bold text-red-800">
+                            <p id="noteEditedText" class="mb-2"></p>
+                            <button type="button" id="rebuildNote" class="std-btn">Rebuild note from form</button>
+                        </div>
+                        <div id="summaryNoteOutput" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Generated note" class="rich-output focus:ring-2 ring-blue-500 ring-offset-2"></div>
                     </section>
                 </div>
             </div>
@@ -482,30 +501,30 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
             // --- DATA STORE ---
             const patientData = {
                 age: '', patientDetails: '',
-                witnessStatus: 'Unwitnessed', bystanderCPR: false,
+                witnessStatus: '', bystanderCPR: '',
                 prearrest: { history: '', interventions: '' },
                 // NEW: Pre-Hospital ALS Data
                 prehospitalALS: { cycles: '', shocks: '', adrenaline: '', amiodarone: '', otherDrugs: '', rhythms: [] },
                 
                 arrestOnArrival: false, roscAchieved: false, rearrested: false,
-                timeline: { collapse: '', cpr: '', defib: '', rosc: '', downtime: '' },
+                timeline: { collapse: '', cpr: '', defib: '', rosc: '', downtime: '', nextDay: false },
                 rhythms: [], shocks: '', prehospital_drugs: '',
                 postROSC: {
-                    airway: { type: 'Patent', notes: '' },
-                    breathing: { rr: '', sats: '', etco2: '', sounds: 'Clear Bilat' },
+                    airway: { type: '', notes: '' },
+                    breathing: { rr: '', sats: '', etco2: '', sounds: '' },
                     circulation: { hr: '', bp: '', map: '', temp: '', notes: '' },
-                    disability: { gcsE: 4, gcsV: 5, gcsM: 6, pupilsEq: 'Equal', pupilsSize: '', pupilReactivity: 'None', glucose: '' },
+                    disability: { gcsE: '', gcsV: '', gcsM: '', pupilsEq: '', pupilsSize: '', pupilReactivity: '', glucose: '' },
                     exposure: { temp: '', notes: '' },
                 },
                 reversibles: { checked: [], notes: '' },
                 bloodGas: { type: 'VBG', fio2: '', ph: '', pco2: '', po2: '', hco3: '', be: '', lactate: '', k: '' },
                 miracle2: {
-                    score: 0,
-                    // null = auto, 1/0 = manual
-                    missed: 1, nonShockable: 0, pupilReactivity: 1, age: 0, phLow: 0, 
-                    changingRhythms: 0, adrenaline: 0
+                    // null = not answered yet; there is no score until every item is answered
+                    score: null,
+                    missed: null, nonShockable: null, pupilReactivity: null, age: null, phLow: null,
+                    changingRhythms: null, adrenaline: null
                 },
-                plan: { ecg: '', management: '', furtherResus: 'Yes' }
+                plan: { ecg: '', management: '', furtherResus: '' }
             };
 
             const RHYTHMS = ['VF', 'pVT', 'PEA', 'Asystole'];
@@ -514,13 +533,73 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
             function miracle2Outcome(score) { if (score <= 2) return 'Low risk group: 5.6%'; if (score <= 4) return 'Intermediate risk group: 55.4%'; return 'High risk group: 92.3%'; }
             
             const getEl = (id) => document.getElementById(id);
+            const NOT_RECORDED = 'Not recorded';
+            // Typed text goes into the note as text, never as markup, and keeps its line breaks.
+            const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\r?\n/g, '<br>');
+
+            // --- ENTRY CHECKS ---
+            // These only catch entries that cannot be right (typing slips); they are not clinical limits.
+            const WHOLE = /^\d+$/, DECIMAL = /^\d*\.?\d+$/, SIGNED = /^[+-]?\d*\.?\d+$/;
+            const NUMBER_RULES = {
+                age: { format: WHOLE, max: 120 },
+                ph_cycles: { format: WHOLE }, ph_shocks: { format: WHOLE }, ph_adrenaline: { format: WHOLE }, shocks: { format: WHOLE },
+                ph_amiodarone: { format: WHOLE, max: 20 }, // a number of doses, so 300 or 150 is a dose in mg typed by mistake
+                breathing_rr: { format: DECIMAL }, breathing_sats: { format: DECIMAL, max: 100 }, breathing_etco2: { format: DECIMAL },
+                circ_hr: { format: DECIMAL }, circ_map: { format: DECIMAL }, circ_temp: { format: DECIMAL }, exposure_temp: { format: DECIMAL },
+                disability_glucose: { format: DECIMAL },
+                gas_ph: { format: DECIMAL, min: 6, max: 8 },
+                gas_pco2: { format: DECIMAL }, gas_po2: { format: DECIMAL }, gas_hco3: { format: DECIMAL }, gas_be: { format: SIGNED },
+                gas_lactate: { format: DECIMAL }, gas_k: { format: DECIMAL }
+            };
+            function isInvalid(id) {
+                const el = getEl(id), rule = NUMBER_RULES[id];
+                if (el.validity.badInput) return true;
+                if (el.value === '') return false;
+                const v = Number(el.value);
+                return !rule.format.test(el.value) || v < (rule.min ?? -Infinity) || v > (rule.max ?? Infinity);
+            }
+            // The number to use in a sum, or null if it is missing or not valid.
+            const numberFrom = (id) => (getEl(id).value === '' || isInvalid(id)) ? null : Number(getEl(id).value);
+            // The number as shown in the note, flagged if it is not valid.
+            const shown = (id, blank = '') => {
+                const raw = esc(getEl(id).value);
+                if (isInvalid(id)) return `[not valid${raw ? ': ' + raw : ''}]`;
+                return raw || blank;
+            };
+            function parseBP(text) {
+                const m = /^\s*(\d{2,3})\s*\/\s*(\d{2,3})\s*$/.exec(text);
+                return m && Number(m[1]) > Number(m[2]) ? { sys: Number(m[1]), dia: Number(m[2]) } : null;
+            }
+            // Words such as "unrecordable" are fine; anything written as a reading must be a complete one.
+            const badBP = (text) => text.includes('/') && !parseBP(text);
+            function markInvalid() {
+                const mark = (id, bad) => { if (bad) getEl(id).setAttribute('aria-invalid', 'true'); else getEl(id).removeAttribute('aria-invalid'); };
+                Object.keys(NUMBER_RULES).forEach(id => mark(id, isInvalid(id)));
+                mark('circ_bp', badBP(getEl('circ_bp').value));
+            }
+
             const getTime = () => {
                 const d = new Date();
                 return `${d.getDate()}/${d.getMonth()+1} ${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}`;
             }
 
             // --- NOTE GENERATOR ---
+            // Once someone types in the note, the form stops rewriting it until they choose to rebuild it.
+            let noteEdited = false, noteStale = false;
+            function showEditedNotice() {
+                getEl('noteEditedNotice').classList.toggle('hidden', !noteEdited);
+                getEl('noteEditedText').textContent = !noteEdited ? '' : noteStale
+                    ? 'The form has changed since you edited this note. Those changes are NOT in the note. Rebuilding adds them but removes your edits.'
+                    : 'You have edited this note, so changes to the form will not be added to it. Rebuilding removes your edits.';
+            }
+
             function updateNotes() {
+                markInvalid();
+                if (noteEdited) {
+                    noteStale = true;
+                    showEditedNotice();
+                    return;
+                }
                 const ts = getTime();
                 
                 let n = `<strong>Cardiac Arrest & ROSC Assessment</strong><br>`;
@@ -528,16 +607,17 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 
                 // Handover Section
                 n += `<strong>Pre-Hospital / Handover</strong><br>`;
-                n += `Age: ${patientData.age||''} | ID: ${patientData.patientDetails||''}<br>`;
-                n += `Witnessed: ${patientData.witnessStatus} | Bystander CPR: ${patientData.bystanderCPR?'YES':'No'}<br>`;
-                n += `Hx: ${patientData.prearrest.history||''}<br>`;
-                n += `Pre-Arrest Rx: ${patientData.prearrest.interventions||''}<br><br>`;
+                n += `Age: ${shown('age')} | ID: ${esc(patientData.patientDetails)}<br>`;
+                n += `Witnessed: ${patientData.witnessStatus||NOT_RECORDED} | Bystander CPR: ${patientData.bystanderCPR||NOT_RECORDED}<br>`;
+                n += `Hx: ${esc(patientData.prearrest.history)}<br>`;
+                n += `Pre-Arrest Rx: ${esc(patientData.prearrest.interventions)}<br><br>`;
 
                 // NEW: Pre-Hospital ALS
                 n += `<strong>Pre-Hospital ALS Summary</strong><br>`;
                 const ph = patientData.prehospitalALS;
-                n += `Cycles: ${ph.cycles||'0'} | Shocks: ${ph.shocks||'0'}<br>`;
-                n += `Drugs: Adrenaline x${ph.adrenaline||'0'}, Amiodarone x${ph.amiodarone||'0'}. ${ph.otherDrugs||''}<br>`;
+                n += `Cycles: ${shown('ph_cycles', NOT_RECORDED)} | Shocks: ${shown('ph_shocks', NOT_RECORDED)}<br>`;
+                const doses = (id) => getEl(id).value !== '' || isInvalid(id) ? `x${shown(id)}` : 'not recorded';
+                n += `Drugs: Adrenaline ${doses('ph_adrenaline')}, Amiodarone ${doses('ph_amiodarone')}${numberFrom('ph_amiodarone') ? ' (doses; amount in mg not recorded)' : ''}. ${esc(ph.otherDrugs)}<br>`;
                 n += `Previous Rhythms: ${ph.rhythms.join(', ')}<br><br>`;
                 
                 // Events Section
@@ -552,6 +632,8 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     } else {
                         eventNarrative += " ROSC has not yet been achieved.";
                     }
+                } else if (!patientData.roscAchieved) {
+                    eventNarrative = "Arrest and ROSC status on arrival: " + NOT_RECORDED;
                 } else {
                     eventNarrative = "The patient had a pre-hospital cardiac arrest, but achieved ROSC prior to arrival in the department.";
                 }
@@ -562,57 +644,66 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 
                 n += `${eventNarrative}<br>`;
                 
-                const t = patientData.timeline;
-                n += `Times: Collapse ${t.collapse||''} | CPR ${t.cpr||''} | Defib ${t.defib||''} | ROSC ${t.rosc||''}<br>`;
-                n += `Total Downtime: ${t.downtime||''} mins<br>`;
-                n += `Initial Rhythms: ${patientData.rhythms.join(', ')}<br>`;
-                n += `Shocks (ED): ${patientData.shocks||''} | Arrest Drugs (ED): ${patientData.prehospital_drugs||''}<br><br>`;
+                // Only what is on screen: the timeline is hidden until arrest or ROSC is ticked, and a ROSC
+                // time or downtime means nothing while ROSC has not been achieved. The entries stay in the form.
+                if (patientData.arrestOnArrival || patientData.roscAchieved) {
+                    const t = patientData.timeline;
+                    n += `Times: Collapse ${t.collapse||''} | CPR ${t.cpr||''} | Defib ${t.defib||''} | ROSC ${patientData.roscAchieved ? t.rosc||'' : 'not yet achieved'}<br>`;
+                    n += `Total Downtime: ${t.downtime === '' ? NOT_RECORDED : t.downtime + ' mins'}${t.nextDay ? ' (ROSC taken as the next day)' : ''}<br>`;
+                    n += `Initial Rhythms: ${patientData.rhythms.join(', ')}<br>`;
+                    const phShocks = numberFrom('ph_shocks'), edShocks = numberFrom('shocks');
+                    n += `Shocks (ED): ${shown('shocks')}${phShocks !== null && edShocks !== null ? ` | Total shocks: ${phShocks + edShocks}` : ''} | Arrest Drugs (ED): ${esc(patientData.prehospital_drugs)}<br>`;
+                }
+                n += `<br>`;
                 
                 // Post-ROSC Section
-                n += `<strong>Post-ROSC Survey</strong><br>`;
+                n += `<strong>${patientData.roscAchieved ? 'Post-ROSC Survey' : patientData.arrestOnArrival ? 'Survey (ROSC not yet achieved)' : 'Survey (ROSC status not recorded)'}</strong><br>`;
                 const pr = patientData.postROSC;
                 
                 // A
-                n += `<strong>A - Airway:</strong> ${pr.airway.type}. ${pr.airway.notes||''}<br>`;
+                n += `<strong>A - Airway:</strong> ${pr.airway.type||NOT_RECORDED}. ${esc(pr.airway.notes)}<br>`;
                 
                 // B
-                n += `<strong>B - Breathing:</strong> ${pr.breathing.sounds}.<br>`;
-                n += `&nbsp;&nbsp;&nbsp;RR: ${pr.breathing.rr||''} | Sats: ${pr.breathing.sats||''}% | EtCO2: ${pr.breathing.etco2||''}<br>`;
+                n += `<strong>B - Breathing:</strong> ${pr.breathing.sounds||NOT_RECORDED}.<br>`;
+                n += `&nbsp;&nbsp;&nbsp;RR: ${shown('breathing_rr')} | Sats: ${shown('breathing_sats')}% | EtCO2: ${shown('breathing_etco2')}<br>`;
                 
                 // C
-                let mapVal = pr.circulation.map || '';
-                if(!mapVal && pr.circulation.bp.includes('/')) {
-                    const parts = pr.circulation.bp.split('/');
-                    const sys = parseInt(parts[0]);
-                    const dia = parseInt(parts[1]);
-                    if(!isNaN(sys) && !isNaN(dia)) mapVal = Math.round((sys + (2*dia))/3);
-                }
-                n += `<strong>C - Circulation:</strong> HR: ${pr.circulation.hr||''} | BP: ${pr.circulation.bp||''} | MAP: ${mapVal} | Temp: ${pr.circulation.temp||''}<br>`;
-                if(pr.circulation.notes) n += `&nbsp;&nbsp;&nbsp;Notes: ${pr.circulation.notes}<br>`;
+                const bpText = pr.circulation.bp.trim(), bp = parseBP(bpText);
+                // A measured MAP always wins; otherwise work it out, but only from a complete blood pressure.
+                let mapVal = shown('circ_map');
+                if(!mapVal && bp) mapVal = `${Math.round((bp.sys + (2*bp.dia))/3)} (calculated)`;
+                n += `<strong>C - Circulation:</strong> HR: ${shown('circ_hr')} | BP: ${badBP(bpText) ? `[check: ${esc(bpText)}]` : esc(bpText)} | MAP: ${mapVal} | Temp: ${shown('circ_temp')}<br>`;
+                if(pr.circulation.notes) n += `&nbsp;&nbsp;&nbsp;Notes: ${esc(pr.circulation.notes)}<br>`;
                 
                 // D
-                const gcs = (parseInt(pr.disability.gcsE)||0) + (parseInt(pr.disability.gcsV)||0) + (parseInt(pr.disability.gcsM)||0);
-                n += `<strong>D - Disability:</strong> GCS ${gcs} (E${pr.disability.gcsE} V${pr.disability.gcsV} M${pr.disability.gcsM}).<br>`;
-                n += `&nbsp;&nbsp;&nbsp;Pupils: ${pr.disability.pupilsEq} ${pr.disability.pupilsSize} (${pr.disability.pupilReactivity}). BM: ${pr.disability.glucose||''}<br>`;
+                const d = pr.disability, gcsParts = [d.gcsE, d.gcsV, d.gcsM];
+                // A total only when all three parts have been assessed.
+                const gcs = gcsParts.every(x => x !== '') ? d.gcsE + d.gcsV + d.gcsM : 'incomplete';
+                n += `<strong>D - Disability:</strong> GCS ${gcsParts.every(x => x === '') ? NOT_RECORDED : `${gcs} (E${d.gcsE||'-'} V${d.gcsV||'-'} M${d.gcsM||'-'})`}.<br>`;
+                const pupils = d.pupilsEq || d.pupilsSize || d.pupilReactivity
+                    ? `${d.pupilsEq||'Equality not recorded'} ${esc(d.pupilsSize)} (${d.pupilReactivity||'reactivity not recorded'})` : NOT_RECORDED;
+                n += `&nbsp;&nbsp;&nbsp;Pupils: ${pupils}. BM: ${shown('disability_glucose')}<br>`;
                 
                 // E
-                n += `<strong>E - Exposure:</strong> Temp ${pr.exposure.temp||''}. ${pr.exposure.notes||''}<br><br>`;
+                n += `<strong>E - Exposure:</strong> Temp ${shown('exposure_temp')}. ${esc(pr.exposure.notes)}<br><br>`;
                 
                 // Cause / Gas
                 n += `<strong>Investigations</strong><br>`;
-                n += `Suspected Cause(s): ${patientData.reversibles.checked.join(', ')} ${patientData.reversibles.notes}<br>`;
+                n += `Suspected Cause(s): ${patientData.reversibles.checked.join(', ')} ${esc(patientData.reversibles.notes)}<br>`;
                 const g = patientData.bloodGas;
-                n += `Gas (${g.type}): pH ${g.ph||''} | pCO2 ${g.pco2||''} | pO2 ${g.po2||''} | HCO3 ${g.hco3||''} | BE ${g.be||''} | Lac ${g.lactate||''} | K ${g.k||''}<br>`;
-                if(g.type === 'VBG' && g.fio2) n += `FiO2: ${g.fio2}<br>`; 
+                n += `Gas (${g.type}): pH ${shown('gas_ph')} | pCO2 ${shown('gas_pco2')} | pO2 ${shown('gas_po2')} | HCO3 ${shown('gas_hco3')} | BE ${shown('gas_be')} | Lac ${shown('gas_lactate')} | K ${shown('gas_k')}<br>`;
+                if(g.fio2) n += `FiO2 / O2 flow: ${esc(g.fio2)}<br>`;
                 n += `<br>`;
                 
                 // Plan
                 n += `<strong>Plan & Outcome</strong><br>`;
                 const m2 = patientData.miracle2;
-                n += `MIRACLE² Score: ${m2.score} (${miracle2Outcome(m2.score)} risk of poor neurological outcome at 6 months; not part of RCUK 2025)<br>`;
-                n += `Further Resus: <strong>${patientData.plan.furtherResus.toUpperCase()}</strong><br>`;
-                n += `ECG/Img: ${patientData.plan.ecg||''}<br>`;
-                n += `Management: ${patientData.plan.management||''}`;
+                n += m2.score === null ? `MIRACLE² Score: Incomplete (${miracle2Answered()} of ${MIRACLE2_ITEMS.length} items answered)<br>`
+                    : `MIRACLE² Score: ${m2.score} (${miracle2Outcome(m2.score)} risk of poor neurological outcome at 6 months; not part of RCUK 2025)<br>`;
+                if(m2.adrenaline === 0 && numberFrom('ph_adrenaline') > 0) n += `Check: adrenaline is recorded above, but the MIRACLE² adrenaline answer is No.<br>`;
+                n += `Further Resus: <strong>${(patientData.plan.furtherResus||NOT_RECORDED).toUpperCase()}</strong><br>`;
+                n += `ECG/Img: ${esc(patientData.plan.ecg)}<br>`;
+                n += `Management: ${esc(patientData.plan.management)}`;
                 
                 getEl('summaryNoteOutput').innerHTML = n;
             }
@@ -621,22 +712,29 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
             function calcDowntime() {
                 const c = getEl('time_collapse').value;
                 const r = getEl('time_rosc').value;
-                if(c && r) {
+                let diff = '', nextDay = false;
+                if(c && r && patientData.roscAchieved) {
                     const d1 = new Date(`1970-01-01T${c}:00`);
                     const d2 = new Date(`1970-01-01T${r}:00`);
-                    if(d2 < d1) d2.setDate(d2.getDate()+1);
-                    const diff = Math.round((d2-d1)/60000);
-                    patientData.timeline.downtime = diff;
-                    getEl('downtime').value = diff;
-                    updateNotes();
+                    nextDay = d2 < d1;
+                    if(nextDay) d2.setDate(d2.getDate()+1);
+                    diff = Math.round((d2-d1)/60000);
                 }
+                patientData.timeline.downtime = diff;
+                patientData.timeline.nextDay = nextDay;
+                getEl('downtime').value = diff;
+                getEl('downtime_next_day').classList.toggle('hidden', !nextDay);
+                updateNotes();
             }
 
+            const MIRACLE2_ITEMS = ['missed', 'nonShockable', 'pupilReactivity', 'age', 'changingRhythms', 'phLow', 'adrenaline'];
+            const miracle2Answered = () => MIRACLE2_ITEMS.filter(k => patientData.miracle2[k] !== null).length;
             function calcMiracle2() {
                 const m = patientData.miracle2;
-                m.score = m.missed + m.nonShockable + m.pupilReactivity + m.age + m.changingRhythms + m.phLow + (m.adrenaline * 2);
-                getEl('miracle2_score').textContent = m.score;
-                getEl('miracle2_outcome').textContent = miracle2Outcome(m.score);
+                const answered = miracle2Answered();
+                m.score = answered < MIRACLE2_ITEMS.length ? null : m.missed + m.nonShockable + m.pupilReactivity + m.age + m.changingRhythms + m.phLow + (m.adrenaline * 2);
+                getEl('miracle2_score').textContent = m.score ?? '--';
+                getEl('miracle2_outcome').textContent = m.score === null ? `Incomplete: ${answered} of ${MIRACLE2_ITEMS.length} answered` : miracle2Outcome(m.score);
                 updateNotes();
             }
 
@@ -665,21 +763,21 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     m2Con.innerHTML += `
                     <div class="flex justify-between items-center border-b border-red-200 pb-2 last:border-0">
                         <span class="text-xs font-bold text-slate-700">${i.label}</span>
-                        <div class="flex space-x-1">
+                        <div role="radiogroup" aria-label="${i.label}" class="flex space-x-1">
                             <label class="cursor-pointer"><input type="radio" name="m2_${i.id}" value="1" class="sr-only peer"><span class="px-2 py-0.5 rounded text-[10px] font-bold border border-slate-300 bg-white text-slate-400 peer-checked:bg-red-100 peer-checked:text-red-700 peer-checked:border-red-400 hover:bg-slate-50">YES</span></label>
                             <label class="cursor-pointer"><input type="radio" name="m2_${i.id}" value="0" class="sr-only peer"><span class="px-2 py-0.5 rounded text-[10px] font-bold border border-slate-300 bg-white text-slate-400 peer-checked:bg-slate-200 peer-checked:text-slate-700 peer-checked:border-slate-400 hover:bg-slate-50">NO</span></label>
                         </div>
                     </div>`;
                 });
-                m2Con.innerHTML += `<div class="flex justify-between items-center pt-1 border-t border-red-200 mt-2"><span class="text-xs font-bold text-slate-700">Age Points (0, 1, 3)</span><span id="m2_age_disp" class="text-xs font-black text-slate-500 bg-slate-100 px-2 py-1 rounded border border-slate-300">0</span></div>`;
+                m2Con.innerHTML += `<div class="flex justify-between items-center pt-1 border-t border-red-200 mt-2"><span class="text-xs font-bold text-slate-700">Age Points (0, 1, 3)</span><span id="m2_age_disp" class="text-xs font-black text-slate-500 bg-slate-100 px-2 py-1 rounded border border-slate-300">--</span></div>`;
                 
-                m2Items.forEach(i => document.querySelector(`input[name="m2_${i.id}"][value="${patientData.miracle2[i.id] ? 1 : 0}"]`).checked = true);
                 calcMiracle2();
 
                 // GCS
                 const popSel = (id, max) => {
                     const s = getEl(id);
                     if(s) {
+                        s.add(new Option('--', ''));
                         for(let i=max; i>=1; i--) s.add(new Option(i,i));
                         if (id === 'disability_gcsE') s.value = patientData.postROSC.disability.gcsE;
                         if (id === 'disability_gcsV') s.value = patientData.postROSC.disability.gcsV;
@@ -711,7 +809,11 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                         patientData.rearrested = false;
                         getEl('rearrested').checked = false;
                      }
-                     updateNotes();
+                     getEl('time_rosc').disabled = !ro.checked;
+                     // Rhythms hidden with the timeline must not go on scoring out of sight.
+                     if(!show) clearM2('nonShockable');
+                     else if(patientData.miracle2.nonShockable === null) scoreRhythms();
+                     calcDowntime();
                 };
                 if(ar) ar.addEventListener('change', toggleTimeline);
                 if(ro) ro.addEventListener('change', toggleTimeline);
@@ -719,23 +821,31 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 const rr = getEl('rearrested');
                 if(rr) rr.addEventListener('change', e => { patientData.rearrested = e.target.checked; updateNotes(); });
                 
-                const bcpr = getEl('bystander_cpr');
-                if(bcpr) bcpr.addEventListener('change', e => { patientData.bystanderCPR = e.target.checked; updateNotes(); });
+                document.querySelectorAll('input[name="bystander_cpr"]').forEach(r => r.addEventListener('change', e => { patientData.bystanderCPR = e.target.value; updateNotes(); }));
 
                 // M2 Logic
+                const m2FromForm = new Set(); // answers filled in from the form rather than by hand
                 const setM2 = (key, val) => {
                     patientData.miracle2[key] = val;
-                    document.querySelector(`input[name="m2_${key}"][value="${val}"]`).checked = true;
+                    document.querySelectorAll(`input[name="m2_${key}"]`).forEach(r => { r.checked = r.value === String(val); });
+                    if(val === null) m2FromForm.delete(key); else m2FromForm.add(key);
                     calcMiracle2();
+                };
+                // The form entry behind an answer has gone: unanswer it, but leave an answer given by hand.
+                const clearM2 = (key) => { if(m2FromForm.has(key)) setM2(key, null); };
+                const scoreRhythms = () => {
+                    if(!patientData.rhythms.length) { clearM2('nonShockable'); return; }
+                    const nonShock = patientData.rhythms.some(r=>['PEA','Asystole'].includes(r)) && !patientData.rhythms.some(r=>['VF','pVT'].includes(r));
+                    setM2('nonShockable', nonShock ? 1 : 0);
                 };
 
                 const elAge = getEl('age');
                 if(elAge) elAge.addEventListener('input', e => {
-                    const v = parseInt(e.target.value);
-                    patientData.age = v;
-                    let p = 0; if(v>80) p=3; else if(v>=60) p=1;
+                    const v = numberFrom('age');
+                    patientData.age = e.target.value;
+                    let p = v === null ? null : 0; if(v>80) p=3; else if(v>=60) p=1;
                     patientData.miracle2.age = p;
-                    getEl('m2_age_disp').textContent = p;
+                    getEl('m2_age_disp').textContent = p ?? '--';
                     calcMiracle2();
                 });
 
@@ -750,8 +860,15 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 const elPh = getEl('gas_ph');
                 if(elPh) elPh.addEventListener('input', e => {
                     patientData.bloodGas.ph = e.target.value;
-                    if(e.target.value && parseFloat(e.target.value) < 7.20) setM2('phLow', 1); else setM2('phLow', 0);
+                    const v = numberFrom('gas_ph');
+                    if(v === null) clearM2('phLow'); else setM2('phLow', v < 7.20 ? 1 : 0);
                     updateNotes();
+                });
+
+                // Any adrenaline dose recorded means adrenaline was given. A blank or 0 here does not mean
+                // No, because it may have been given in the department.
+                getEl('ph_adrenaline').addEventListener('input', () => {
+                    if(numberFrom('ph_adrenaline') > 0) setM2('adrenaline', 1); else clearM2('adrenaline');
                 });
 
                 // Rhythm Listeners (Both ED and Pre-Hospital)
@@ -761,8 +878,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                         if(e.target.checked) patientData.rhythms.push(val); 
                         else patientData.rhythms = patientData.rhythms.filter(x=>x!==val);
                         
-                        const nonShock = patientData.rhythms.some(r=>['PEA','Asystole'].includes(r)) && !patientData.rhythms.some(r=>['VF','pVT'].includes(r));
-                        setM2('nonShockable', nonShock ? 1 : 0);
+                        scoreRhythms();
                         updateNotes();
                     }
                     if(e.target.classList.contains('ph-rhythm-check')) {
@@ -783,6 +899,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     el.addEventListener('change', e => {
                         const key = e.target.name.replace('m2_', '');
                         patientData.miracle2[key] = parseInt(e.target.value);
+                        m2FromForm.delete(key);
                         calcMiracle2();
                     });
                 });
@@ -823,9 +940,9 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 bind('circ_temp', patientData.postROSC.circulation, 'temp');
                 bind('circ_notes', patientData.postROSC.circulation, 'notes');
                 
-                getEl('disability_gcsE').addEventListener('change', e => { patientData.postROSC.disability.gcsE = parseInt(e.target.value); updateNotes(); }); 
-                getEl('disability_gcsV').addEventListener('change', e => { patientData.postROSC.disability.gcsV = parseInt(e.target.value); updateNotes(); });
-                getEl('disability_gcsM').addEventListener('change', e => { patientData.postROSC.disability.gcsM = parseInt(e.target.value); updateNotes(); });
+                getEl('disability_gcsE').addEventListener('change', e => { patientData.postROSC.disability.gcsE = e.target.value && parseInt(e.target.value); updateNotes(); }); 
+                getEl('disability_gcsV').addEventListener('change', e => { patientData.postROSC.disability.gcsV = e.target.value && parseInt(e.target.value); updateNotes(); });
+                getEl('disability_gcsM').addEventListener('change', e => { patientData.postROSC.disability.gcsM = e.target.value && parseInt(e.target.value); updateNotes(); });
                 
                 bind('disability_pupils_size', patientData.postROSC.disability, 'pupilsSize');
                 bind('disability_glucose', patientData.postROSC.disability, 'glucose');
@@ -875,11 +992,21 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
 
                 getEl('clearForm').addEventListener('click', () => { if(confirm('Reset form? All data will be lost.')) location.reload(); });
                 
+                getEl('summaryNoteOutput').addEventListener('input', () => { noteEdited = true; showEditedNotice(); });
+                getEl('rebuildNote').addEventListener('click', () => {
+                    if(!confirm('Rebuild the note from the form? Your edits to the note will be lost.')) return;
+                    noteEdited = noteStale = false;
+                    showEditedNotice();
+                    updateNotes();
+                });
+
                 // COPY HANDLER
                 async function copyRichText(id) {
+                    if(noteStale && !confirm('The form has changed since you edited this note, and those changes are not in it. Copy your edited note anyway?')) return;
                     const el = getEl(id);
                     try {
-                        const htmlBlob = new Blob([el.innerHTML], { type: 'text/html' });
+                        // The page's own styling does not travel with the copy, so line breaks must be real ones.
+                        const htmlBlob = new Blob([el.innerHTML.replace(/\r?\n/g, '<br>')], { type: 'text/html' });
                         const textBlob = new Blob([el.innerText], { type: 'text/plain' });
                         await navigator.clipboard.write([
                             new ClipboardItem({ 
