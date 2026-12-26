@@ -63,13 +63,67 @@ test('witnessed arrest and reactive pupils remove their points', async () => {
     assert.equal(await score(p), 0);
 });
 
-test('non-shockable point only when no shockable rhythm was seen', async () => {
+test('C03: only the first documented rhythm sets the non-shockable point', async () => {
     const p = await openPage();
     await answerAll(p);
-    await set(p, '.rhythm-check[value="Asystole"]', true);
+    await set(p, '#roscAchieved', true);
+    // PEA then VF: the initial point stays, and changing rhythms is a separate point.
+    await set(p, '.rhythm-check[value="PEA"]', true);
     assert.equal(await score(p), 3);
+    await set(p, '.later-rhythm-check[value="VF"]', true);
+    assert.equal(await score(p), 3);
+    await m2(p, 'changingRhythms', true);
+    assert.equal(await score(p), 4);
+    assert.match(await text(p, '#summaryNoteOutput'), /First Documented Rhythm: PEA \| Later Rhythms: VF/);
+    // VF then PEA: no initial point.
     await set(p, '.rhythm-check[value="VF"]', true);
+    await set(p, '.later-rhythm-check[value="VF"]', false);
+    await set(p, '.later-rhythm-check[value="PEA"]', true);
+    assert.equal(await score(p), 3);
+    assert.match(await text(p, '#summaryNoteOutput'), /First Documented Rhythm: VF \| Later Rhythms: PEA/);
+});
+
+test('C04: only an arterial pH answers the pH item', async () => {
+    const p = await openPage();
+    await answerAll(p);
+    const type = (t) => set(p, `input[name="gas_type"][value="${t}"]`, true);
+    await set(p, '#gas_ph', '7.19');
+    assert.equal(await score(p), 3);
+    await type('VBG');
+    assert.equal(await text(p, '#miracle2_outcome'), 'Incomplete: 6 of 7 answered');
+    await set(p, '#gas_ph', '7.05');
+    assert.equal(await text(p, '#miracle2_score'), '--');
+    // An answer given by hand stays when the VBG changes.
+    await m2(p, 'phLow', false);
+    await set(p, '#gas_ph', '7.00');
     assert.equal(await score(p), 2);
+    await type('ABG');
+    assert.equal(await score(p), 3);
+});
+
+test('C05: a GCS part can be not testable, and then there is no total', async () => {
+    const p = await openPage();
+    await set(p, '#disability_gcsE', 2);
+    await set(p, '#disability_gcsV', 'NT');
+    await set(p, '#disability_gcsM', 4);
+    assert.match(await text(p, '#summaryNoteOutput'), /GCS not summed \(E2 V NT M4\)/);
+    await set(p, '#disability_gcsV', 1);
+    assert.match(await text(p, '#summaryNoteOutput'), /GCS 7 \(E2 V1 M4\)/);
+});
+
+test('C01: an age under 18 shows the adult-only notice on screen and in the note', async () => {
+    const p = await openPage();
+    for (const [age, child] of [['', false], [0, true], [17, true], [18, false]]) {
+        await set(p, '#age', age);
+        assert.equal(await p.isVisible('#childNotice'), child, `age ${age}`);
+        assert.equal(/Adult tool only: .*10 micrograms\/kg IV\/IO, max 1 mg/.test(await text(p, '#summaryNoteOutput')), child, `age ${age}`);
+    }
+});
+
+test('C02: the copied score carries the warning not to use it alone', async () => {
+    const p = await openPage();
+    await answerAll(p);
+    assert.match(await text(p, '#summaryNoteOutput'), /do not use alone to limit treatment; RCUK neuroprognostication is multimodal and not before 72 h after ROSC\)/);
 });
 
 test('risk group cut-offs: 2 low, 3 and 4 intermediate, 5 high', async () => {

@@ -143,7 +143,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
             <div class="flex items-center gap-4">
                 <img src="https://raw.githubusercontent.com/shakeymedic/wmem/main/emevidence_logo.png" alt="Logo" class="h-16 md:h-20 w-auto object-contain">
                 <div>
-                    <h1 class="text-xl md:text-2xl font-black text-slate-900 leading-tight">Cardiac Arrest & ROSC</h1>
+                    <h1 class="text-xl md:text-2xl font-black text-slate-900 leading-tight">Adult Cardiac Arrest & ROSC (18+ years)</h1>
                     <p class="text-xs text-green-600 font-bold flex items-center gap-1">
                         <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Active Tool
                     </p>
@@ -185,6 +185,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                             <input type="text" id="patient_details" class="font-bold" placeholder="Name, DOB, Hospital No.">
                         </div>
                     </div>
+                    <p id="childNotice" role="status" class="hidden mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-xs font-bold text-red-800"></p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div>
@@ -227,8 +228,8 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                         <label>Drugs Administered</label>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-2">
                             <div class="flex items-center border border-slate-300 rounded-md p-2 bg-slate-50">
-                                <span class="flex-1 font-bold text-xs sm:text-sm text-slate-700">Adrenaline (1mg)</span>
-                                <input type="number" id="ph_adrenaline" aria-label="Adrenaline (1mg), number of doses" class="drug-count text-center font-bold border-slate-400 rounded" placeholder="#">
+                                <span class="flex-1 font-bold text-xs sm:text-sm text-slate-700">Adrenaline (adult 1 mg doses)</span>
+                                <input type="number" id="ph_adrenaline" aria-label="Adrenaline (adult 1 mg doses), number of doses" class="drug-count text-center font-bold border-slate-400 rounded" placeholder="#">
                             </div>
                             <div class="flex items-center border border-slate-300 rounded-md p-2 bg-slate-50">
                                 <span class="flex-1 font-bold text-xs sm:text-sm text-slate-700">Amiodarone (number of doses, not mg)</span>
@@ -292,8 +293,10 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="text-blue-800">Initial Rhythm(s)</label>
-                                <div id="initialRhythm" role="group" aria-label="Initial rhythms" class="flex flex-wrap gap-2"></div>
+                                <label class="text-blue-800">First Documented Rhythm (include pre-hospital)</label>
+                                <div id="initialRhythm" role="radiogroup" aria-label="First documented rhythm (include pre-hospital)" class="flex flex-wrap gap-2 mb-3"></div>
+                                <label class="text-blue-800">Later Rhythm(s)</label>
+                                <div id="laterRhythms" role="group" aria-label="Later rhythms" class="flex flex-wrap gap-2"></div>
                             </div>
                             <div>
                                 <label for="shocks" class="text-blue-800">Shocks (ED only)</label>
@@ -352,6 +355,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                          <div><label>Verbal</label><select id="disability_gcsV" aria-label="GCS verbal" class="text-sm font-bold"></select></div>
                          <div><label>Motor</label><select id="disability_gcsM" aria-label="GCS motor" class="text-sm font-bold"></select></div>
                     </div>
+                    <p class="text-xs text-slate-700 mb-4">If a response cannot be tested (e.g. intubation, sedation, paralysis), choose NT (not testable), not 1. No total is given when any part is NT.</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-3">
                         <div>
                             <label>Pupils</label>
@@ -403,6 +407,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                         <div><label for="gas_fio2">FiO2 / O2 flow</label><input type="text" id="gas_fio2" class="font-bold" placeholder="% or Flow"></div>
                         <div class="border-l-4 border-red-500 pl-2"><label class="text-red-600">pH</label><input type="number" step="0.01" id="gas_ph" aria-label="Blood gas pH" class="text-lg font-black focus:ring-red-500"></div>
                     </div>
+                    <p class="text-xs text-slate-700 mb-3">MIRACLE² uses the admission ABG pH (within 30 min of arrival). A VBG pH is not scored. If this is a later ABG, correct the MIRACLE² pH answer by hand.</p>
                     <div class="grid grid-cols-3 sm:grid-cols-6 gap-3">
                         <div><label>pCO2</label><input type="number" step="0.1" id="gas_pco2" aria-label="Blood gas pCO2" class="text-center font-mono font-bold"></div>
                         <div><label>pO2</label><input type="number" step="0.1" id="gas_po2" aria-label="Blood gas pO2" class="text-center font-mono font-bold"></div>
@@ -423,7 +428,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     </div>
                     
                     <div id="miracle2_inputs" class="space-y-2 mb-3 text-sm"></div>
-                    <p class="text-xs text-slate-700 mt-4">Risk of poor neurological outcome (CPC 3–5) at 6 months, by published risk group (Pareek et al, Eur Heart J 2020). MIRACLE² is not part of the RCUK 2025 guidelines. RCUK: neuroprognostication is multimodal and not before 72 h after ROSC; do not use this score alone to limit treatment.</p>
+                    <p class="text-xs text-slate-700 mt-4">Only for adults over 18 with an out-of-hospital arrest of presumed cardiac cause, ROSC before arrival and GCS below 15 on arrival. The study excluded obvious non-cardiac causes (e.g. trauma, drowning, overdose). Risk of poor neurological outcome (CPC 3–5) at 6 months, by published risk group (Pareek et al, Eur Heart J 2020). MIRACLE² is not part of the RCUK 2025 guidelines. RCUK: neuroprognostication is multimodal and not before 72 h after ROSC; do not use this score alone to limit treatment.</p>
                     <p class="text-[10px] text-red-400 text-center uppercase font-bold mt-2">Manual overrides enabled</p>
                 </div>
 
@@ -431,7 +436,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     <div class="flex justify-between items-center mb-4">
                         <h2 class="text-xl font-black text-slate-800">Management Plan</h2>
                         <a href="https://www.resus.org.uk/sites/default/files/2026-03/RCUK%20G2025%20ADULT%20PRC%20March%20V3.pdf" target="_blank" class="text-xs font-bold text-blue-600 hover:text-white hover:bg-blue-600 transition flex items-center bg-blue-50 px-3 py-1.5 rounded border border-blue-200">
-                            RCUK 2025 Bundle
+                            RCUK 2025 Adult Bundle
                             <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                         </a>
                     </div>
@@ -508,7 +513,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 
                 arrestOnArrival: false, roscAchieved: false, rearrested: false,
                 timeline: { collapse: '', cpr: '', defib: '', rosc: '', downtime: '', nextDay: false },
-                rhythms: [], shocks: '', prehospital_drugs: '',
+                firstRhythm: '', laterRhythms: [], shocks: '', prehospital_drugs: '',
                 postROSC: {
                     airway: { type: '', notes: '' },
                     breathing: { rr: '', sats: '', etco2: '', sounds: '' },
@@ -534,6 +539,8 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
             
             const getEl = (id) => document.getElementById(id);
             const NOT_RECORDED = 'Not recorded';
+            // RCUK 2025 Paediatric Life Support: PALS drug doses and post-resuscitation care. MIRACLE2 was studied in adults only.
+            const CHILD_NOTICE = 'Adult tool only: follow RCUK 2025 Paediatric Life Support (adrenaline 10 micrograms/kg IV/IO, max 1 mg; post-ROSC systolic BP and MAP above the 10th centile for age). Do not apply MIRACLE².';
             // Typed text goes into the note as text, never as markup, and keeps its line breaks.
             const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\r?\n/g, '<br>');
 
@@ -560,6 +567,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
             }
             // The number to use in a sum, or null if it is missing or not valid.
             const numberFrom = (id) => (getEl(id).value === '' || isInvalid(id)) ? null : Number(getEl(id).value);
+            const isChild = () => numberFrom('age') !== null && numberFrom('age') < 18;
             // The number as shown in the note, flagged if it is not valid.
             const shown = (id, blank = '') => {
                 const raw = esc(getEl(id).value);
@@ -608,6 +616,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 // Handover Section
                 n += `<strong>Pre-Hospital / Handover</strong><br>`;
                 n += `Age: ${shown('age')} | ID: ${esc(patientData.patientDetails)}<br>`;
+                if(isChild()) n += `${CHILD_NOTICE}<br>`;
                 n += `Witnessed: ${patientData.witnessStatus||NOT_RECORDED} | Bystander CPR: ${patientData.bystanderCPR||NOT_RECORDED}<br>`;
                 n += `Hx: ${esc(patientData.prearrest.history)}<br>`;
                 n += `Pre-Arrest Rx: ${esc(patientData.prearrest.interventions)}<br><br>`;
@@ -650,7 +659,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     const t = patientData.timeline;
                     n += `Times: Collapse ${t.collapse||''} | CPR ${t.cpr||''} | Defib ${t.defib||''} | ROSC ${patientData.roscAchieved ? t.rosc||'' : 'not yet achieved'}<br>`;
                     n += `Total Downtime: ${t.downtime === '' ? NOT_RECORDED : t.downtime + ' mins'}${t.nextDay ? ' (ROSC taken as the next day)' : ''}<br>`;
-                    n += `Initial Rhythms: ${patientData.rhythms.join(', ')}<br>`;
+                    n += `First Documented Rhythm: ${patientData.firstRhythm||NOT_RECORDED} | Later Rhythms: ${patientData.laterRhythms.join(', ')}<br>`;
                     const phShocks = numberFrom('ph_shocks'), edShocks = numberFrom('shocks');
                     n += `Shocks (ED): ${shown('shocks')}${phShocks !== null && edShocks !== null ? ` | Total shocks: ${phShocks + edShocks}` : ''} | Arrest Drugs (ED): ${esc(patientData.prehospital_drugs)}<br>`;
                 }
@@ -677,9 +686,10 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 
                 // D
                 const d = pr.disability, gcsParts = [d.gcsE, d.gcsV, d.gcsM];
-                // A total only when all three parts have been assessed.
-                const gcs = gcsParts.every(x => x !== '') ? d.gcsE + d.gcsV + d.gcsM : 'incomplete';
-                n += `<strong>D - Disability:</strong> GCS ${gcsParts.every(x => x === '') ? NOT_RECORDED : `${gcs} (E${d.gcsE||'-'} V${d.gcsV||'-'} M${d.gcsM||'-'})`}.<br>`;
+                const gcsPart = (x) => x === 'NT' ? ' NT' : x || '-';
+                // A total only when all three parts have been assessed and could be tested.
+                const gcs = gcsParts.includes('NT') ? 'not summed' : gcsParts.every(x => x !== '') ? d.gcsE + d.gcsV + d.gcsM : 'incomplete';
+                n += `<strong>D - Disability:</strong> GCS ${gcsParts.every(x => x === '') ? NOT_RECORDED : `${gcs} (E${gcsPart(d.gcsE)} V${gcsPart(d.gcsV)} M${gcsPart(d.gcsM)})`}.<br>`;
                 const pupils = d.pupilsEq || d.pupilsSize || d.pupilReactivity
                     ? `${d.pupilsEq||'Equality not recorded'} ${esc(d.pupilsSize)} (${d.pupilReactivity||'reactivity not recorded'})` : NOT_RECORDED;
                 n += `&nbsp;&nbsp;&nbsp;Pupils: ${pupils}. BM: ${shown('disability_glucose')}<br>`;
@@ -699,7 +709,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 n += `<strong>Plan & Outcome</strong><br>`;
                 const m2 = patientData.miracle2;
                 n += m2.score === null ? `MIRACLE² Score: Incomplete (${miracle2Answered()} of ${MIRACLE2_ITEMS.length} items answered)<br>`
-                    : `MIRACLE² Score: ${m2.score} (${miracle2Outcome(m2.score)} risk of poor neurological outcome at 6 months; not part of RCUK 2025)<br>`;
+                    : `MIRACLE² Score: ${m2.score} (${miracle2Outcome(m2.score)} risk of poor neurological outcome at 6 months; not part of RCUK 2025; do not use alone to limit treatment; RCUK neuroprognostication is multimodal and not before 72 h after ROSC)<br>`;
                 if(m2.adrenaline === 0 && numberFrom('ph_adrenaline') > 0) n += `Check: adrenaline is recorded above, but the MIRACLE² adrenaline answer is No.<br>`;
                 n += `Further Resus: <strong>${(patientData.plan.furtherResus||NOT_RECORDED).toUpperCase()}</strong><br>`;
                 n += `ECG/Img: ${esc(patientData.plan.ecg)}<br>`;
@@ -741,9 +751,10 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
             // --- INIT ---
             function init() {
                 // Checkboxes
-                const mkCheck = (val, id) => `<label class="cursor-pointer flex items-center space-x-2 p-1.5 border border-slate-300 rounded hover:bg-slate-50 transition bg-white"><input type="checkbox" value="${val}" class="${id} w-4 h-4 text-blue-600 rounded border-slate-400"> <span class="text-xs font-bold text-slate-700">${val}</span></label>`;
+                const mkCheck = (val, id, type = 'type="checkbox"') => `<label class="cursor-pointer flex items-center space-x-2 p-1.5 border border-slate-300 rounded hover:bg-slate-50 transition bg-white"><input ${type} value="${val}" class="${id} w-4 h-4 text-blue-600 rounded border-slate-400"> <span class="text-xs font-bold text-slate-700">${val}</span></label>`;
                 
-                getEl('initialRhythm').innerHTML = RHYTHMS.map(r => mkCheck(r, 'rhythm-check')).join('');
+                getEl('initialRhythm').innerHTML = RHYTHMS.map(r => mkCheck(r, 'rhythm-check', 'type="radio" name="first_rhythm"')).join('');
+                getEl('laterRhythms').innerHTML = RHYTHMS.map(r => mkCheck(r, 'later-rhythm-check')).join('');
                 // NEW: Populate Pre-Hospital Rhythms
                 getEl('phRhythms').innerHTML = RHYTHMS.map(r => mkCheck(r, 'ph-rhythm-check')).join('');
                 getEl('reversibles').innerHTML = REVERSIBLES.map(r => mkCheck(r, 'rev-check')).join('');
@@ -752,10 +763,10 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 const m2Con = getEl('miracle2_inputs');
                 const m2Items = [
                     { id: 'missed', label: 'Unwitnessed' },
-                    { id: 'nonShockable', label: 'Non-shockable Rhythm' },
+                    { id: 'nonShockable', label: 'Initial Non-shockable Rhythm' },
                     { id: 'pupilReactivity', label: 'No Pupil Reactivity' },
-                    { id: 'phLow', label: 'pH < 7.20' },
-                    { id: 'changingRhythms', label: 'Changing Rhythms (≥2)' },
+                    { id: 'phLow', label: 'Admission ABG pH < 7.20 (within 30 min of arrival)' },
+                    { id: 'changingRhythms', label: 'Changing Rhythms (≥2 of VF/PEA/asystole in one ROSC cycle)' },
                     { id: 'adrenaline', label: 'Adrenaline Given' }
                 ];
                 
@@ -779,6 +790,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     if(s) {
                         s.add(new Option('--', ''));
                         for(let i=max; i>=1; i--) s.add(new Option(i,i));
+                        s.add(new Option('NT', 'NT'));
                         if (id === 'disability_gcsE') s.value = patientData.postROSC.disability.gcsE;
                         if (id === 'disability_gcsV') s.value = patientData.postROSC.disability.gcsV;
                         if (id === 'disability_gcsM') s.value = patientData.postROSC.disability.gcsM;
@@ -833,10 +845,10 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 };
                 // The form entry behind an answer has gone: unanswer it, but leave an answer given by hand.
                 const clearM2 = (key) => { if(m2FromForm.has(key)) setM2(key, null); };
+                // Only the first documented rhythm decides this point; a later rhythm never removes it.
                 const scoreRhythms = () => {
-                    if(!patientData.rhythms.length) { clearM2('nonShockable'); return; }
-                    const nonShock = patientData.rhythms.some(r=>['PEA','Asystole'].includes(r)) && !patientData.rhythms.some(r=>['VF','pVT'].includes(r));
-                    setM2('nonShockable', nonShock ? 1 : 0);
+                    if(!patientData.firstRhythm) { clearM2('nonShockable'); return; }
+                    setM2('nonShockable', ['PEA','Asystole'].includes(patientData.firstRhythm) ? 1 : 0);
                 };
 
                 const elAge = getEl('age');
@@ -846,6 +858,8 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     let p = v === null ? null : 0; if(v>80) p=3; else if(v>=60) p=1;
                     patientData.miracle2.age = p;
                     getEl('m2_age_disp').textContent = p ?? '--';
+                    getEl('childNotice').textContent = isChild() ? CHILD_NOTICE : '';
+                    getEl('childNotice').classList.toggle('hidden', !isChild());
                     calcMiracle2();
                 });
 
@@ -857,11 +871,15 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                     });
                 });
 
+                // Only an arterial pH answers this item: the score was derived from admission ABGs.
+                const scorePh = () => {
+                    const v = numberFrom('gas_ph');
+                    if(v === null || patientData.bloodGas.type !== 'ABG') clearM2('phLow'); else setM2('phLow', v < 7.20 ? 1 : 0);
+                };
                 const elPh = getEl('gas_ph');
                 if(elPh) elPh.addEventListener('input', e => {
                     patientData.bloodGas.ph = e.target.value;
-                    const v = numberFrom('gas_ph');
-                    if(v === null) clearM2('phLow'); else setM2('phLow', v < 7.20 ? 1 : 0);
+                    scorePh();
                     updateNotes();
                 });
 
@@ -874,11 +892,14 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 // Rhythm Listeners (Both ED and Pre-Hospital)
                 document.body.addEventListener('change', e => {
                     if(e.target.classList.contains('rhythm-check')) {
-                        const val = e.target.value;
-                        if(e.target.checked) patientData.rhythms.push(val); 
-                        else patientData.rhythms = patientData.rhythms.filter(x=>x!==val);
-                        
+                        patientData.firstRhythm = e.target.value;
                         scoreRhythms();
+                        updateNotes();
+                    }
+                    if(e.target.classList.contains('later-rhythm-check')) {
+                        const val = e.target.value;
+                        if(e.target.checked) patientData.laterRhythms.push(val);
+                        else patientData.laterRhythms = patientData.laterRhythms.filter(x=>x!==val);
                         updateNotes();
                     }
                     if(e.target.classList.contains('ph-rhythm-check')) {
@@ -940,9 +961,10 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 bind('circ_temp', patientData.postROSC.circulation, 'temp');
                 bind('circ_notes', patientData.postROSC.circulation, 'notes');
                 
-                getEl('disability_gcsE').addEventListener('change', e => { patientData.postROSC.disability.gcsE = e.target.value && parseInt(e.target.value); updateNotes(); }); 
-                getEl('disability_gcsV').addEventListener('change', e => { patientData.postROSC.disability.gcsV = e.target.value && parseInt(e.target.value); updateNotes(); });
-                getEl('disability_gcsM').addEventListener('change', e => { patientData.postROSC.disability.gcsM = e.target.value && parseInt(e.target.value); updateNotes(); });
+                const gcsValue = (v) => v === '' || v === 'NT' ? v : parseInt(v);
+                getEl('disability_gcsE').addEventListener('change', e => { patientData.postROSC.disability.gcsE = gcsValue(e.target.value); updateNotes(); });
+                getEl('disability_gcsV').addEventListener('change', e => { patientData.postROSC.disability.gcsV = gcsValue(e.target.value); updateNotes(); });
+                getEl('disability_gcsM').addEventListener('change', e => { patientData.postROSC.disability.gcsM = gcsValue(e.target.value); updateNotes(); });
                 
                 bind('disability_pupils_size', patientData.postROSC.disability, 'pupilsSize');
                 bind('disability_glucose', patientData.postROSC.disability, 'glucose');
@@ -967,7 +989,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 document.querySelectorAll('input[name="airway_type"]').forEach(r => r.addEventListener('change', e => { patientData.postROSC.airway.type = e.target.value; updateNotes(); }));
                 document.querySelectorAll('input[name="breath_sounds"]').forEach(r => r.addEventListener('change', e => { patientData.postROSC.breathing.sounds = e.target.value; updateNotes(); }));
                 document.querySelectorAll('input[name="pupils_equal"]').forEach(r => r.addEventListener('change', e => { patientData.postROSC.disability.pupilsEq = e.target.value; updateNotes(); }));
-                document.querySelectorAll('input[name="gas_type"]').forEach(r => r.addEventListener('change', e => { patientData.bloodGas.type = e.target.value; updateNotes(); }));
+                document.querySelectorAll('input[name="gas_type"]').forEach(r => r.addEventListener('change', e => { patientData.bloodGas.type = e.target.value; scorePh(); updateNotes(); }));
                 document.querySelectorAll('input[name="further_resus"]').forEach(r => r.addEventListener('change', e => { patientData.plan.furtherResus = e.target.value; updateNotes(); }));
 
                 document.body.addEventListener('change', e => {

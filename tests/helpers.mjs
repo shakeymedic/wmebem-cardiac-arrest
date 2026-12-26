@@ -48,6 +48,7 @@ export async function answerAll(page) {
     await set(page, 'input[name="witness_status"][value="Unwitnessed"]', true);
     await set(page, 'input[name="pupilReactivity"][value="None"]', true);
     await set(page, '#age', 50);
+    await set(page, 'input[name="gas_type"][value="ABG"]', true);
     await set(page, '#gas_ph', '7.30');
     for (const key of ['nonShockable', 'changingRhythms', 'adrenaline']) await set(page, `input[name="m2_${key}"][value="0"]`, true);
 }
