@@ -1,16 +1,22 @@
 // Service worker: lets the app be installed on a phone and keeps working offline.
 // Pages and this site's own files are fetched from the network first, so an online user
 // always gets the latest version; the cached copy is only used when the network fails
-// or takes more than a few seconds. Fonts and libraries from other sites are served
+// (including a server error) or takes more than a few seconds. Fonts and libraries from other sites are served
 // from the cache and refreshed in the background.
-const CACHE = 'wmebem-cardiac-arrest-v2';
+const CACHE_PREFIX = 'wmebem-cardiac-arrest-';
+const CACHE = CACHE_PREFIX + 'v3';
+// Everything the tool needs to open offline: if any of these fails, the new version is not
+// installed and the last working copy stays in use.
 const PRECACHE = [
   "./",
   "index.html",
   "tailwind.bundle.css",
   "manifest.webmanifest",
   "icons/icon-192.png",
-  "icons/icon-512.png",
+  "icons/icon-512.png"
+];
+// Nice to have: the tool works without these.
+const PRECACHE_OPTIONAL = [
   "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
 ];
 const NETWORK_TIMEOUT_MS = 4000;
@@ -18,8 +24,9 @@ const NETWORK_TIMEOUT_MS = 4000;
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => Promise.all(PRECACHE.map((url) =>
-        cache.add(new Request(url, { cache: 'no-cache' })).catch(() => {}))))
+      .then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: 'no-cache' })))
+        .then(() => Promise.all(PRECACHE_OPTIONAL.map((url) =>
+          cache.add(new Request(url, { cache: 'no-cache' })).catch(() => {})))))
       .then(() => self.skipWaiting())
   );
 });
@@ -27,7 +34,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -56,7 +63,10 @@ function networkFirst(event) {
     }, NETWORK_TIMEOUT_MS);
     network.then((response) => {
       clearTimeout(timer);
-      finish(resolve, response);
+      if (response.status < 500) { finish(resolve, response); return; }
+      // Server error: use the saved copy of this exact file if there is one, else show the error.
+      caches.match(request, { ignoreSearch: request.mode === 'navigate' })
+        .then((hit) => finish(resolve, hit || response), () => finish(resolve, response));
     }, () => {
       clearTimeout(timer);
       cached().then((hit) => (hit ? finish(resolve, hit) : finish(reject, new Error('offline'))));
