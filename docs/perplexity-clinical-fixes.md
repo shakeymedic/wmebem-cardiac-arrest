@@ -64,3 +64,7 @@
 - `tests/tool.test.mjs`
 - `tests/helpers.mjs`
 - `docs/perplexity-clinical-fixes.md` (this file)
+
+## Source check by Claude (26 Dec 2026)
+
+Every cited source was read before publishing, and every change matches: RCUK 2025 Paediatric Life Support (adrenaline 10 mcg/kg, BP above the 10th percentile), Pareek et al. 2020 (adults over 18, OHCA with ROSC, obvious non-cardiac causes and GCS 15 excluded; changing rhythm = 2 of VF/PEA/asystole in one ROSC cycle; index arterial gas within 30 min), RCUK 2025 post-resuscitation care (multimodal prognostication at 72 h or later) and the GCS FAQ (use NT, not 1, and give no total). Nothing dropped.
