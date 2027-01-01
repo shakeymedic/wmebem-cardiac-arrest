@@ -165,3 +165,21 @@ test('the note adds up GCS and works out MAP from the blood pressure', async () 
     assert.match(note, /MAP: 80\b/);
     assert.match(note, /MIRACLE² Score: 2 \(Low risk group: 5\.6%/);
 });
+
+test('MIRACLE2 shows no score outside the study group: under 18 or GCS 15', async () => {
+    const p = await openPage();
+    await answerAll(p);
+    assert.equal(await score(p), 2);
+    await set(p, '#age', 17);
+    assert.equal(await text(p, '#miracle2_score'), '--');
+    assert.equal(await outcome(p), 'Not applicable: under 18');
+    await set(p, '#age', 50);
+    assert.equal(await score(p), 2);
+    await set(p, '#disability_gcsE', '4');
+    await set(p, '#disability_gcsV', '5');
+    await set(p, '#disability_gcsM', '6');
+    assert.equal(await outcome(p), 'Not applicable: GCS 15');
+    await set(p, '#disability_gcsV', '4');
+    assert.equal(await score(p), 2);
+    assert.deepEqual(p.errors, []);
+});
