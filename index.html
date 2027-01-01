@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cardiac Arrest & ROSC Tool</title>
+    <title>Adult Cardiac Arrest & ROSC Tool</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         /* --- CORE STYLES (MATCHING TRAUMA TOOL) --- */
@@ -181,8 +181,8 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                             <input type="number" id="age" class="text-center font-bold" placeholder="--">
                         </div>
                         <div class="col-span-3 sm:col-span-9">
-                            <label for="patient_details">Patient Details</label>
-                            <input type="text" id="patient_details" class="font-bold" placeholder="Name, DOB, Hospital No.">
+                            <label for="patient_details">Case label (optional)</label>
+                            <input type="text" id="patient_details" class="font-bold" placeholder="No name, DOB, NHS or hospital number">
                         </div>
                     </div>
                     <p id="childNotice" role="status" class="hidden mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-xs font-bold text-red-800"></p>
@@ -474,8 +474,9 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 </button>
 
                 <footer class="mt-8 py-8 text-center border-t border-slate-300">
-                    <p class="text-xs text-slate-500 font-bold mb-1">&copy; 2025 EMEvidence.</p>
+                    <p class="text-xs text-slate-500 font-bold mb-1">&copy; 2025–2027 EMEvidence.</p>
                     <p class="text-xs text-slate-500">Educational aid to support, not replace, clinical judgement. Always follow local trust guidance.</p>
+                    <p class="text-xs text-slate-500 mt-1">Follows Resuscitation Council UK Guidelines 2025: adult advanced life support and post-resuscitation care (published 27 October 2025; post-resuscitation care algorithm updated March 2026).</p>
                 </footer>
 
             </div>
@@ -615,7 +616,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 
                 // Handover Section
                 n += `<strong>Pre-Hospital / Handover</strong><br>`;
-                n += `Age: ${shown('age')} | ID: ${esc(patientData.patientDetails)}<br>`;
+                n += `Age: ${shown('age')} | Case label: ${esc(patientData.patientDetails)}<br>`;
                 if(isChild()) n += `${CHILD_NOTICE}<br>`;
                 n += `Witnessed: ${patientData.witnessStatus||NOT_RECORDED} | Bystander CPR: ${patientData.bystanderCPR||NOT_RECORDED}<br>`;
                 n += `Hx: ${esc(patientData.prearrest.history)}<br>`;
