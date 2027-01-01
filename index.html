@@ -447,7 +447,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                             <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="SpO2 94–98%"><span class="text-sm font-bold text-slate-700">SpO2 94–98%</span></label>
                             <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="Normocapnia (PaCO2 4.7–6.0 kPa)"><span class="text-sm font-bold text-slate-700">Normocapnia (PaCO2 4.7–6.0 kPa)</span></label>
                             <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="12-lead ECG"><span class="text-sm font-bold text-slate-700">12-lead ECG</span></label>
-                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="If still comatose: prevent fever (≤ 37.5 °C) for 36 to 72 h"><span class="text-sm font-bold text-slate-700">If still comatose: prevent fever (≤ 37.5 °C) for 36 to 72 h</span></label>
+                            <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="If still comatose: prevent fever (≤ 37.5 °C) for 36 to 72 h (the RCUK algorithm says at least 72 h)"><span class="text-sm font-bold text-slate-700">If still comatose: prevent fever (≤ 37.5 °C) for 36 to 72 h (the RCUK algorithm says at least 72 h)</span></label>
                             <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="SBP > 100 mmHg / MAP > 60–65 mmHg"><span class="text-sm font-bold text-slate-700">SBP &gt; 100 mmHg / MAP &gt; 60–65 mmHg</span></label>
                             <label class="flex items-center space-x-2"><input type="checkbox" class="bundle-check w-5 h-5 text-blue-600 rounded border border-blue-300" value="Glucose control"><span class="text-sm font-bold text-slate-700">Glucose control</span></label>
                         </div>
@@ -709,7 +709,7 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 // Plan
                 n += `<strong>Plan & Outcome</strong><br>`;
                 const m2 = patientData.miracle2;
-                n += m2.score === null ? `MIRACLE² Score: Incomplete (${miracle2Answered()} of ${MIRACLE2_ITEMS.length} items answered)<br>`
+                n += miracle2NotApplicable() ? `MIRACLE² Score: not applicable (${miracle2NotApplicable()})<br>` : m2.score === null ? `MIRACLE² Score: Incomplete (${miracle2Answered()} of ${MIRACLE2_ITEMS.length} items answered)<br>`
                     : `MIRACLE² Score: ${m2.score} (${miracle2Outcome(m2.score)} risk of poor neurological outcome at 6 months; not part of RCUK 2025; do not use alone to limit treatment; RCUK neuroprognostication is multimodal and not before 72 h after ROSC)<br>`;
                 if(m2.adrenaline === 0 && numberFrom('ph_adrenaline') > 0) n += `Check: adrenaline is recorded above, but the MIRACLE² adrenaline answer is No.<br>`;
                 n += `Further Resus: <strong>${(patientData.plan.furtherResus||NOT_RECORDED).toUpperCase()}</strong><br>`;
@@ -740,12 +740,20 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
 
             const MIRACLE2_ITEMS = ['missed', 'nonShockable', 'pupilReactivity', 'age', 'changingRhythms', 'phLow', 'adrenaline'];
             const miracle2Answered = () => MIRACLE2_ITEMS.filter(k => patientData.miracle2[k] !== null).length;
+            // MIRACLE2 was derived in adults with GCS below 15 on arrival (Pareek 2020), so no score is shown outside that group.
+            function miracle2NotApplicable() {
+                if (isChild()) return 'under 18';
+                const d = patientData.postROSC.disability;
+                if ([d.gcsE, d.gcsV, d.gcsM].every(x => typeof x === 'number') && d.gcsE + d.gcsV + d.gcsM === 15) return 'GCS 15';
+                return '';
+            }
             function calcMiracle2() {
                 const m = patientData.miracle2;
                 const answered = miracle2Answered();
-                m.score = answered < MIRACLE2_ITEMS.length ? null : m.missed + m.nonShockable + m.pupilReactivity + m.age + m.changingRhythms + m.phLow + (m.adrenaline * 2);
+                const notApplicable = miracle2NotApplicable();
+                m.score = notApplicable || answered < MIRACLE2_ITEMS.length ? null : m.missed + m.nonShockable + m.pupilReactivity + m.age + m.changingRhythms + m.phLow + (m.adrenaline * 2);
                 getEl('miracle2_score').textContent = m.score ?? '--';
-                getEl('miracle2_outcome').textContent = m.score === null ? `Incomplete: ${answered} of ${MIRACLE2_ITEMS.length} answered` : miracle2Outcome(m.score);
+                getEl('miracle2_outcome').textContent = notApplicable ? `Not applicable: ${notApplicable}` : m.score === null ? `Incomplete: ${answered} of ${MIRACLE2_ITEMS.length} answered` : miracle2Outcome(m.score);
                 updateNotes();
             }
 
@@ -963,9 +971,9 @@ html .toggle-radio-green:checked + div{background-color:#15803d;border-color:#15
                 bind('circ_notes', patientData.postROSC.circulation, 'notes');
                 
                 const gcsValue = (v) => v === '' || v === 'NT' ? v : parseInt(v);
-                getEl('disability_gcsE').addEventListener('change', e => { patientData.postROSC.disability.gcsE = gcsValue(e.target.value); updateNotes(); });
-                getEl('disability_gcsV').addEventListener('change', e => { patientData.postROSC.disability.gcsV = gcsValue(e.target.value); updateNotes(); });
-                getEl('disability_gcsM').addEventListener('change', e => { patientData.postROSC.disability.gcsM = gcsValue(e.target.value); updateNotes(); });
+                getEl('disability_gcsE').addEventListener('change', e => { patientData.postROSC.disability.gcsE = gcsValue(e.target.value); calcMiracle2(); });
+                getEl('disability_gcsV').addEventListener('change', e => { patientData.postROSC.disability.gcsV = gcsValue(e.target.value); calcMiracle2(); });
+                getEl('disability_gcsM').addEventListener('change', e => { patientData.postROSC.disability.gcsM = gcsValue(e.target.value); calcMiracle2(); });
                 
                 bind('disability_pupils_size', patientData.postROSC.disability, 'pupilsSize');
                 bind('disability_glucose', patientData.postROSC.disability, 'glucose');
